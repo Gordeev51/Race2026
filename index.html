@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ёлки-Гонки — до 200 участников</title>
+<meta name="theme-color" content="#090e1c">
+<meta property="og:title" content="Ёлки-Гонки от Мити Гордеева">
+<meta property="og:description" content="Интерактивная голосовая гонка для мероприятий до 200 участников">
+<title>Ёлки-Гонки от Мити Гордеева</title>
 <style>
 :root{
   --bg:#090e1c;
@@ -300,17 +303,138 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
 #g-mic-hint{font-size:12.5px;color:var(--muted);margin-top:6px;min-height:18px}
 #g-err{color:#ffd2da;font-size:13.5px;margin-top:10px;line-height:1.4}
 .g-conn{font-size:11.5px;color:var(--muted);margin-top:10px}
+
+/* ---------- Брендинг «от Мити Гордеева» ---------- */
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-ico{width:40px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.brand-ico svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.brand-txt{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-main{font-size:20px;font-weight:900;letter-spacing:-.01em;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand-sub{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-top:2px}
+.brand-tag{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+
+/* HUD бренда на сцене (проектор / LED-экран) */
+#title{display:flex;align-items:center;gap:1.1cqw;white-space:nowrap}
+.hud-logo{width:6.6cqh;height:6.6cqh;flex-shrink:0;display:block;filter:drop-shadow(0 .4cqh 1.2cqh rgba(0,0,0,.55))}
+.hud-logo svg{width:100%;height:100%;display:block}
+.hud-brand-txt{display:flex;flex-direction:column;line-height:1.06}
+.hud-brand-main{font-size:3.9cqh;font-weight:900;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hud-brand-sub{font-size:1.75cqh;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-top:.25cqh;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+
+.lobby-brand-pill{
+  display:inline-flex;align-items:center;gap:.6cqw;margin-top:.7cqh;
+  padding:.4cqh 1.1cqw;border-radius:999px;
+  background:rgba(255,204,51,.14);border:1px solid rgba(255,204,51,.38);
+  color:var(--acc);font-size:1.65cqh;font-weight:800;letter-spacing:.08em;text-transform:uppercase
+}
+.podium-brand{
+  font-size:2cqh;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--acc);margin-bottom:.6cqh;opacity:.95
+}
+.podium h2{margin:0 0 2cqh!important}
+
+/* Бренд на мобильной странице гостя */
+.g-brand{display:flex;flex-direction:column;align-items:center;margin:4px 0 6px}
+.g-brand .brand-ico{width:54px;height:54px;margin-bottom:8px}
+.g-brand h1{font-size:25px;margin:0;line-height:1.1;font-weight:900}
+.g-brand-pill{
+  margin-top:6px;padding:4px 12px;border-radius:999px;
+  background:rgba(255,204,51,.13);border:1px solid rgba(255,204,51,.38);
+  color:var(--acc);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase
+}
+.g-foot{margin-top:auto;padding-top:16px;font-size:11.5px;color:var(--muted);letter-spacing:.04em;opacity:.85}
+
+/* ---------- Экран входа (пароль ведущего) ---------- */
+#auth-gate{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:
+    radial-gradient(circle at 20% 18%,rgba(255,204,51,.14) 0,transparent 42%),
+    radial-gradient(circle at 82% 84%,rgba(61,220,151,.12) 0,transparent 45%),
+    linear-gradient(155deg,#070b16,#0d1730 55%,#08121f);
+}
+.auth-card{
+  width:100%;max-width:410px;
+  background:rgba(19,27,48,.92);border:1px solid rgba(255,204,51,.28);
+  border-radius:20px;padding:30px 26px 24px;text-align:center;
+  box-shadow:0 24px 70px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.04) inset;
+  backdrop-filter:blur(12px)
+}
+.auth-card.shake{animation:eg-shake .36s ease-in-out}
+@keyframes eg-shake{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-8px)}
+  40%,80%{transform:translateX(8px)}
+}
+.auth-logo{width:68px;height:68px;margin:0 auto 14px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.5))}
+.auth-logo svg{width:100%;height:100%;display:block}
+.auth-title{font-size:27px;font-weight:900;margin:0;letter-spacing:-.01em}
+.auth-author{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-top:5px}
+.auth-role{
+  display:inline-block;margin:12px 0 20px;padding:4px 12px;border-radius:999px;
+  background:rgba(86,180,255,.12);border:1px solid rgba(86,180,255,.32);
+  color:#cce5ff;font-size:12px;font-weight:700
+}
+.auth-field{position:relative;margin-bottom:12px}
+.auth-field input{
+  width:100%;padding:13px 46px 13px 14px;font-size:16px;
+  border-radius:12px;border:1px solid var(--line);background:#0b1224;color:var(--text)
+}
+.auth-field input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,204,51,.15)}
+.auth-eye{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:transparent;color:var(--muted);padding:6px 8px;border-radius:8px;font-size:16px
+}
+.auth-eye:hover{color:var(--text);background:rgba(255,255,255,.06);filter:none}
+.auth-opt{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;font-size:13px;color:var(--muted)}
+#auth-submit{width:100%;font-size:16px;padding:13px;border-radius:12px}
+#auth-err{color:#ff94a7;font-size:13px;min-height:19px;margin-top:11px;font-weight:600}
+.auth-note{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);
+  font-size:12px;color:var(--muted);line-height:1.45
+}
 </style>
 </head>
 <body>
 
+<!-- ==================== ЭКРАН ВХОДА В ПУЛЬТ ВЕДУЩЕГО ==================== -->
+<div id="auth-gate" hidden>
+  <form class="auth-card" id="auth-form" autocomplete="on">
+    <div class="auth-logo"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="egbg-auth" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#173a6b"/><stop offset="1" stop-color="#0b4030"/></linearGradient><linearGradient id="egtr-auth" x1="32" y1="18" x2="32" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#5ff0b1"/><stop offset="1" stop-color="#22b578"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#egbg-auth)"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffcc33" stroke-opacity="0.5" stroke-width="2"/><path d="M32 6.5l2.3 4.8 5.3.8-3.8 3.7.9 5.3-4.7-2.5-4.7 2.5.9-5.3-3.8-3.7 5.3-.8L32 6.5z" fill="#ffd95e"/><path d="M32 19L20.5 34h7.2L17.5 47.5h29L36.3 34h7.2L32 19z" fill="url(#egtr-auth)"/><path d="M10.5 38.5h11M7.5 44.5h9.5" stroke="#ffcc33" stroke-width="2.6" stroke-linecap="round"/><rect x="15" y="51" width="34" height="4.8" rx="2.4" fill="#ffcc33"/><path d="M21 51h5.6v4.8H21zM32.2 51h5.6v4.8h-5.6zM43.4 51h3.2c1.3 0 2.4 1.1 2.4 2.4s-1.1 2.4-2.4 2.4h-3.2V51z" fill="#0d1528"/></svg></div>
+    <h1 class="auth-title">Ёлки-Гонки</h1>
+    <div class="auth-author">от Мити Гордеева</div>
+    <div class="auth-role">Пульт ведущего · до 200 участников</div>
+    <div class="auth-field">
+      <input id="auth-pass" type="password" placeholder="Введите пароль ведущего" autocomplete="current-password" required>
+      <button id="auth-eye" class="auth-eye" type="button" title="Показать или скрыть пароль" aria-label="Показать пароль">👁</button>
+    </div>
+    <div class="auth-opt">
+      <label class="chk"><input id="auth-rem" type="checkbox"> Запомнить на этом устройстве</label>
+    </div>
+    <button id="auth-submit" class="ok" type="submit">Войти в пульт</button>
+    <div id="auth-err"></div>
+    <div class="auth-note">
+      Гости подключаются по QR-коду без пароля.<br>
+      Второй экран для зрителей открывается без пароля по ссылке <code>?screen=КОМНАТА</code>.
+    </div>
+  </form>
+</div>
+
+
 <!-- ==================== ПУЛЬТ ВЕДУЩЕГО И СЦЕНА ==================== -->
-<div id="wrap">
+<div id="wrap" hidden>
   <div class="topbar" id="host-header">
-    <h1>🏁 Ёлки-Гонки — пульт ведущего (до 200)</h1>
+    <div class="brand-lockup">
+      <div class="brand-ico"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="egbg-host" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#173a6b"/><stop offset="1" stop-color="#0b4030"/></linearGradient><linearGradient id="egtr-host" x1="32" y1="18" x2="32" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#5ff0b1"/><stop offset="1" stop-color="#22b578"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#egbg-host)"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffcc33" stroke-opacity="0.5" stroke-width="2"/><path d="M32 6.5l2.3 4.8 5.3.8-3.8 3.7.9 5.3-4.7-2.5-4.7 2.5.9-5.3-3.8-3.7 5.3-.8L32 6.5z" fill="#ffd95e"/><path d="M32 19L20.5 34h7.2L17.5 47.5h29L36.3 34h7.2L32 19z" fill="url(#egtr-host)"/><path d="M10.5 38.5h11M7.5 44.5h9.5" stroke="#ffcc33" stroke-width="2.6" stroke-linecap="round"/><rect x="15" y="51" width="34" height="4.8" rx="2.4" fill="#ffcc33"/><path d="M21 51h5.6v4.8H21zM32.2 51h5.6v4.8h-5.6zM43.4 51h3.2c1.3 0 2.4 1.1 2.4 2.4s-1.1 2.4-2.4 2.4h-3.2V51z" fill="#0d1528"/></svg></div>
+      <div class="brand-txt">
+        <div class="brand-main">Ёлки-Гонки <span class="brand-tag">· пульт ведущего (до 200)</span></div>
+        <div class="brand-sub">от Мити Гордеева</div>
+      </div>
+    </div>
     <div class="row">
       <div id="conn-badge" class="badge"><span class="dot"></span><span id="conn-badge-txt">Проверка связи…</span></div>
       <button id="btn-sound" class="secondary sm">🔊 Звук: Вкл</button>
+      <button id="btn-logout" class="secondary sm" title="Заблокировать пульт паролем">🔒 Выйти</button>
     </div>
   </div>
 
@@ -320,14 +444,14 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
     <div id="veil"></div>
 
     <div id="hud">
-      <div id="title">🏁 Ёлки-Гонки</div>
+      <div id="title"><span class="hud-logo"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="egbg-hud" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#173a6b"/><stop offset="1" stop-color="#0b4030"/></linearGradient><linearGradient id="egtr-hud" x1="32" y1="18" x2="32" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#5ff0b1"/><stop offset="1" stop-color="#22b578"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#egbg-hud)"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffcc33" stroke-opacity="0.5" stroke-width="2"/><path d="M32 6.5l2.3 4.8 5.3.8-3.8 3.7.9 5.3-4.7-2.5-4.7 2.5.9-5.3-3.8-3.7 5.3-.8L32 6.5z" fill="#ffd95e"/><path d="M32 19L20.5 34h7.2L17.5 47.5h29L36.3 34h7.2L32 19z" fill="url(#egtr-hud)"/><path d="M10.5 38.5h11M7.5 44.5h9.5" stroke="#ffcc33" stroke-width="2.6" stroke-linecap="round"/><rect x="15" y="51" width="34" height="4.8" rx="2.4" fill="#ffcc33"/><path d="M21 51h5.6v4.8H21zM32.2 51h5.6v4.8h-5.6zM43.4 51h3.2c1.3 0 2.4 1.1 2.4 2.4s-1.1 2.4-2.4 2.4h-3.2V51z" fill="#0d1528"/></svg></span><span class="hud-brand-txt"><span class="hud-brand-main">Ёлки-Гонки</span><span class="hud-brand-sub">от Мити Гордеева</span></span></div>
       <div id="hud-mid">
         <div id="status-txt">Подключайтесь по QR</div>
         <div id="hud-sub">Участников: 0 / 200</div>
       </div>
       <div id="timer-box">
         <div class="t-pill" id="elapsed-pill" hidden><span>Прошло</span><b id="elapsed-val">00.0</b></div>
-        <div class="t-pill"><span id="timer-lbl">Таймер</span><b id="timer">30</b></div>
+        <div class="t-pill"><span id="timer-lbl">Таймер</span><b id="timer">45</b></div>
       </div>
     </div>
 
@@ -338,6 +462,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
           <div class="lobby-qr-frame" id="stage-qr"></div>
           <div class="lobby-cta">Сканируйте и управляйте голосом!</div>
           <div class="lobby-room">КОМНАТА: <span id="stage-room">----</span></div>
+          <div class="lobby-brand-pill">от Мити Гордеева</div>
           <div class="lobby-url" id="stage-url"></div>
         </div>
         <div class="lobby-info">
@@ -383,7 +508,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
     </div>
 
     <div id="foot-bar">
-      <div class="pill" id="fb-left">🎤 Управление: голос с телефона</div>
+      <div class="pill" id="fb-left">🎤 Ёлки-Гонки от Мити Гордеева · Управление голосом</div>
       <div class="pill" id="fb-right">Финишировали: 0 / 0</div>
     </div>
 
@@ -437,9 +562,9 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
       <div class="row" style="margin-bottom:10px">
         <span class="muted">QR на трассе:</span>
         <select id="qr-policy" style="padding:5px 8px;font-size:13px">
-          <option value="lobby">Только до старта</option>
-          <option value="always" selected>Всегда сбоку во время гонки</option>
-          <option value="never">Скрывать на гонке</option>
+          <option value="lobby" selected>Только до старта (скрывать на гонке)</option>
+          <option value="always">Всегда сбоку во время гонки</option>
+          <option value="never">Всегда скрывать на трассе</option>
         </select>
         <span class="muted">Дорожек:</span>
         <select id="top-n" style="padding:5px 8px;font-size:13px">
@@ -554,8 +679,12 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
 
 <!-- ==================== ГОСТЬ (МОБИЛЬНОЕ УСТРОЙСТВО) ==================== -->
 <div id="guest" hidden>
-  <h1>🏁 Ёлки-Гонки</h1>
-  <div class="g-sub">Комната <b id="g-room" style="color:var(--acc)"></b> · Управление голосом</div>
+  <div class="g-brand">
+    <div class="brand-ico"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="egbg-guest" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#173a6b"/><stop offset="1" stop-color="#0b4030"/></linearGradient><linearGradient id="egtr-guest" x1="32" y1="18" x2="32" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#5ff0b1"/><stop offset="1" stop-color="#22b578"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#egbg-guest)"/><rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#ffcc33" stroke-opacity="0.5" stroke-width="2"/><path d="M32 6.5l2.3 4.8 5.3.8-3.8 3.7.9 5.3-4.7-2.5-4.7 2.5.9-5.3-3.8-3.7 5.3-.8L32 6.5z" fill="#ffd95e"/><path d="M32 19L20.5 34h7.2L17.5 47.5h29L36.3 34h7.2L32 19z" fill="url(#egtr-guest)"/><path d="M10.5 38.5h11M7.5 44.5h9.5" stroke="#ffcc33" stroke-width="2.6" stroke-linecap="round"/><rect x="15" y="51" width="34" height="4.8" rx="2.4" fill="#ffcc33"/><path d="M21 51h5.6v4.8H21zM32.2 51h5.6v4.8h-5.6zM43.4 51h3.2c1.3 0 2.4 1.1 2.4 2.4s-1.1 2.4-2.4 2.4h-3.2V51z" fill="#0d1528"/></svg></div>
+    <h1>Ёлки-Гонки</h1>
+    <div class="g-brand-pill">от Мити Гордеева</div>
+  </div>
+  <div class="g-sub"><span id="g-room-wrap">Комната <b id="g-room" style="color:var(--acc)"></b> · </span>Управление голосом</div>
 
   <div id="g-join" class="g-card">
     <input id="g-name" type="text" placeholder="Ваше имя или № стола" maxlength="18" autocomplete="off">
@@ -593,6 +722,7 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
   </div>
 
   <div id="g-err"></div>
+  <div class="g-foot">Ёлки-Гонки · от Мити Гордеева</div>
 </div>
 
 <script>
@@ -604,6 +734,11 @@ body.solo #wrap{max-width:none;padding:0;margin:0}
    ===================================================================== */
 const DEFAULT_DB = "https://elki-gonki-default-rtdb.europe-west1.firebasedatabase.app";
 const MAX_PLAYERS = 200;
+const BRAND_NAME = "Ёлки-Гонки";
+const BRAND_AUTHOR = "от Мити Гордеева";
+const AUTH_SALT = "elki-mg-2026";
+const AUTH_HASH = "2464982afb4b467c1bc4274a637d3a86495b1b30efed6e7b87d8bf7ada2fa9a8";
+const AUTH_KEY = "eg_auth_v1";
 /* ===================================================================== */
 
 const $ = id => document.getElementById(id);
@@ -949,9 +1084,10 @@ function renderStage(v, isScreenWindow){
   $("hud-sub").textContent = "Участников: " + total + " / " + MAX_PLAYERS + (st!=="idle" ? " · Финишировали: " + finished : "");
   $("fb-right").textContent = "Финишировали: " + finished + " / " + total;
   $("fb-left").textContent = st==="running"
-    ? "🎤 Голосовая гонка · Время фиксируется каждому на 100%"
-    : st==="finished" ? "🏆 Топ-3 на подиуме · Полное время в таблице"
-    : "🎤 Управление голосом со смартфонов · Комната " + (v.room || ROOM);
+    ? "🎤 " + BRAND_NAME + " " + BRAND_AUTHOR + " · Время фиксируется на 100%"
+    : st==="countdown" ? "⏱ " + BRAND_NAME + " " + BRAND_AUTHOR + " · Приготовились к старту!"
+    : st==="finished" ? "🏆 " + BRAND_NAME + " " + BRAND_AUTHOR + " · Полное время в таблице"
+    : "🎤 " + BRAND_NAME + " " + BRAND_AUTHOR + " · Комната " + (v.room || ROOM);
 
   // Переключение секций
   $("lobby-view").hidden = mode !== "lobby";
@@ -981,7 +1117,7 @@ function renderStage(v, isScreenWindow){
 
   // 2) ГОНКА (Топ-N с плавными обгонами и точным временем)
   if(mode==="race"){
-    const qrPol = v.qrPolicy || "always";
+    const qrPol = v.qrPolicy || "lobby";
     const showSideQr = qrPol==="always" || (qrPol==="lobby" && st==="idle");
     $("side-qr").hidden = !showSideQr;
     $("side-count").textContent = total + " / " + MAX_PLAYERS;
@@ -1086,7 +1222,7 @@ function renderStage(v, isScreenWindow){
       '<div class="fin-row"><b style="color:var(--acc)">#'+(i+4)+'</b><span>'+(SPR[p.s]||SPR[0])[0]+'</span><span class="n">'+esc(p.n)+'</span><span class="t'+(p.ft!=null?"":" pct")+'">'+(p.ft!=null?fmtTime(p.ft):Math.round(p.p||0)+"%")+'</span></div>'
     ).join("");
     html = '<div class="podium-wrap">'
-      + '<div class="podium"><h2>🏆 Победители</h2><div class="pcols">'+col(1,"p2")+col(0,"p1")+col(2,"p3")+'</div></div>'
+      + '<div class="podium"><div class="podium-brand">'+BRAND_NAME+" "+BRAND_AUTHOR+'</div><h2>🏆 Победители</h2><div class="pcols">'+col(1,"p2")+col(0,"p1")+col(2,"p3")+'</div></div>'
       + (rest ? '<div class="fin-list"><h3><span>Результаты</span><span>Всего: '+total+'</span></h3>'+rest+'</div>' : "")
       + '</div>';
   }
@@ -1123,7 +1259,7 @@ function initHost(){
     autoStart: false,
     stopOnFirst: false,
     screenMode: "auto",
-    qrPolicy: "always",
+    qrPolicy: "lobby",
     topN: 10,
     boardPage: 0,
     autoScroll: true,
@@ -1541,7 +1677,7 @@ function initHost(){
     const csv = "\uFEFF" + rows.map(r=>r.join(";")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
-    a.download = "elki-gonki-"+ROOM+"-r"+S.raceId+".csv";
+    a.download = "elki-gonki-mitya-gordeev-"+ROOM+"-r"+S.raceId+".csv";
     a.click();
   }
 
@@ -1676,6 +1812,11 @@ function initHost(){
     if(Sfx.enabled) Sfx.unlock();
     $("btn-sound").textContent = Sfx.enabled ? "🔊 Звук: Вкл" : "🔇 Звук: Выкл";
   };
+  $("btn-logout").onclick = ()=>{
+    try{ sessionStorage.removeItem(AUTH_KEY); }catch(e){}
+    try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
+    location.reload();
+  };
 
   const setSolo = on=>{
     document.body.classList.toggle("solo", on);
@@ -1757,7 +1898,7 @@ function initScreen(){
   $("solo-ctrl").hidden = false;
   $("solo-x").hidden = true;
   $("solo-full").onclick = toggleFull;
-  document.title = "Ёлки-Гонки — Экран для зрителей ("+ROOM+")";
+  document.title = BRAND_NAME+" "+BRAND_AUTHOR+" — Экран ("+ROOM+")";
 
   let lastBc = 0, meta = {}, board = [], recvAt = Date.now(), pollTimer = null, inflight = false;
   setBg(null);
@@ -1812,7 +1953,7 @@ function initScreen(){
       raceId: meta.raceId||0,
       lobbyLeftMs,
       screenMode: meta.screenMode||"auto",
-      qrPolicy: meta.qrPolicy||"always",
+      qrPolicy: meta.qrPolicy||"lobby",
       topN: meta.topN||10,
       boardPage: meta.boardPage,
       autoScroll: meta.autoScroll!==false,
@@ -1833,7 +1974,7 @@ function initGuest(){
   $("wrap").hidden = true;
   $("guest").hidden = false;
   $("g-room").textContent = ROOM;
-  document.title = "Ёлки-Гонки — Участник ("+ROOM+")";
+  document.title = BRAND_NAME+" "+BRAND_AUTHOR+" — Участник ("+ROOM+")";
 
   if(!DB){
     $("g-err").textContent = "В ссылке нет адреса базы. Попросите у ведущего новый QR-код.";
@@ -1994,6 +2135,9 @@ function initGuest(){
         if(m){ meta = m; metaRecvAt = Date.now(); clearId = m.clearId||0; race = m.raceId||0; }
       }
     }catch(e){}
+    if(meta && (meta.status==="countdown" || meta.status==="running" || meta.status==="finished")){
+      $("g-room-wrap").hidden = true;
+    }
     sendState(true);
     pollMeta();
     pollRank();
@@ -2010,6 +2154,7 @@ function initGuest(){
     const dur = m.dur || 45;
     const dtNet = Date.now() - metaRecvAt;
 
+    $("g-room-wrap").hidden = (st==="countdown" || st==="running" || st==="finished");
     $("g-mic-bar").style.width = Math.round(Mic.level*100)+"%";
     $("g-thr").style.left = Math.round(thr*100)+"%";
 
@@ -2075,9 +2220,115 @@ function initGuest(){
   }
 }
 
-if(MODE==="guest") initGuest();
-else if(MODE==="screen") initScreen();
-else initHost();
+/* ---------- Чистый JS SHA-256 (работает по HTTPS, HTTP и file://) ---------- */
+function sha256Hex(str){
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+  const msg = Array.from(new TextEncoder().encode(str));
+  const bitLen = msg.length * 8;
+  msg.push(0x80);
+  while((msg.length % 64) !== 56) msg.push(0);
+  const hi = Math.floor(bitLen / 0x100000000);
+  const lo = bitLen >>> 0;
+  for(let i=3;i>=0;i--) msg.push((hi >>> (i*8)) & 0xff);
+  for(let i=3;i>=0;i--) msg.push((lo >>> (i*8)) & 0xff);
+
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,
+      h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const w = new Array(64);
+  for(let i=0;i<msg.length;i+=64){
+    for(let j=0;j<16;j++){
+      w[j] = ((msg[i+j*4]<<24)|(msg[i+j*4+1]<<16)|(msg[i+j*4+2]<<8)|msg[i+j*4+3]) >>> 0;
+    }
+    for(let j=16;j<64;j++){
+      const s0 = rotr(7,w[j-15]) ^ rotr(18,w[j-15]) ^ (w[j-15]>>>3);
+      const s1 = rotr(17,w[j-2]) ^ rotr(19,w[j-2]) ^ (w[j-2]>>>10);
+      w[j] = (w[j-16] + s0 + w[j-7] + s1) >>> 0;
+    }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for(let j=0;j<64;j++){
+      const S1 = rotr(6,e) ^ rotr(11,e) ^ rotr(25,e);
+      const ch = (e & f) ^ ((~e) & g);
+      const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+      const S0 = rotr(2,a) ^ rotr(13,a) ^ rotr(22,a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h=g; g=f; f=e; e=(d + t1)>>>0; d=c; c=b; b=a; a=(t1 + t2)>>>0;
+    }
+    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+    h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(v=>v.toString(16).padStart(8,"0")).join("");
+}
+
+function isHostAuthed(){
+  return ss(AUTH_KEY) === AUTH_HASH || ls(AUTH_KEY) === AUTH_HASH;
+}
+
+function launchHostWithAuth(){
+  document.title = BRAND_NAME + " " + BRAND_AUTHOR + " — Пульт ведущего";
+  if(isHostAuthed()){
+    $("auth-gate").hidden = true;
+    $("wrap").hidden = false;
+    initHost();
+    return;
+  }
+  $("wrap").hidden = true;
+  $("auth-gate").hidden = false;
+  const passEl = $("auth-pass");
+  const eyeEl = $("auth-eye");
+  const errEl = $("auth-err");
+  const cardEl = $("auth-form");
+  const remEl = $("auth-rem");
+  setTimeout(()=>{ try{ passEl.focus(); }catch(e){} }, 50);
+
+  eyeEl.onclick = ()=>{
+    const show = passEl.type === "password";
+    passEl.type = show ? "text" : "password";
+    eyeEl.textContent = show ? "🙈" : "👁";
+    eyeEl.setAttribute("aria-label", show ? "Скрыть пароль" : "Показать пароль");
+  };
+
+  cardEl.onsubmit = e=>{
+    e.preventDefault();
+    const val = passEl.value || "";
+    const digest = sha256Hex(AUTH_SALT + ":" + val);
+    if(digest === AUTH_HASH){
+      errEl.textContent = "";
+      ss(AUTH_KEY, AUTH_HASH);
+      if(remEl.checked) ls(AUTH_KEY, AUTH_HASH);
+      $("auth-gate").hidden = true;
+      $("wrap").hidden = false;
+      passEl.value = "";
+      initHost();
+    } else {
+      errEl.textContent = "Неверный пароль. Попробуйте ещё раз.";
+      cardEl.classList.remove("shake");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("shake");
+      passEl.select();
+    }
+  };
+}
+
+if(MODE==="guest"){
+  $("wrap").hidden = true;
+  initGuest();
+} else if(MODE==="screen"){
+  $("wrap").hidden = false;
+  initScreen();
+} else {
+  launchHostWithAuth();
+}
 </script>
 </body>
 </html>
