@@ -1,0 +1,2083 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ёлки-Гонки — до 200 участников</title>
+<style>
+:root{
+  --bg:#090e1c;
+  --card:#131b30;
+  --card2:#0e1528;
+  --line:#253254;
+  --text:#f4f7ff;
+  --muted:#95a4c8;
+  --acc:#ffcc33;
+  --acc2:#ff4d6d;
+  --ok:#3ddc97;
+  --info:#56b4ff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:#1a1300;cursor:pointer;transition:transform .08s,opacity .15s,background .15s}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#233056;color:var(--text)}
+button.secondary.active{background:var(--info);color:#041224}
+button.ok{background:var(--ok);color:#042416}
+button.danger{background:var(--acc2);color:#fff}
+button.big{font-size:16px;padding:12px 18px}
+button.sm{font-size:12px;padding:6px 10px;border-radius:8px}
+input[type=text],input[type=url],input[type=number],select{
+  font:inherit;padding:9px 11px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);min-width:0;outline:none
+}
+input[type=text]:focus,input[type=url]:focus,select:focus{border-color:var(--info)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer;user-select:none}
+
+/* ---------- Пульт ведущего ---------- */
+#wrap{max-width:1240px;margin:0 auto;padding:14px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.topbar h1{font-size:21px;margin:0;display:flex;align-items:center;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#1a2442;border:1px solid var(--line)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#6b7aa1}
+.badge.ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.badge.warn .dot{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.badge.err .dot{background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 10px;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.4}
+.warnbox{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.45);color:#ffd2da;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.4;margin-top:8px}
+.infobox{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);color:#c8f7e2;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.4;margin-top:8px}
+.players-box{max-height:170px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:8px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#192344;border:1px solid var(--line);border-radius:20px;padding:3px 9px;font-size:12.5px;max-width:210px}
+.chip .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .ct{color:var(--ok);font-variant-numeric:tabular-nums;font-size:11px;font-weight:700}
+.chip b{cursor:pointer;color:var(--acc2);font-size:14px;line-height:1;padding-left:2px}
+.bgbtn{flex:1 1 30%;height:42px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);font-size:12px;border:2px solid transparent;border-radius:10px}
+.bgbtn.on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.meter{height:12px;background:var(--card2);border-radius:6px;overflow:hidden;flex:1;position:relative;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--acc),var(--acc2));transition:width .06s linear}
+.meter u{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px #000}
+.qr-host{display:flex;gap:14px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.qr-host svg{width:168px;height:168px;border-radius:10px;display:block;background:#fff;padding:6px}
+pre.rules{margin:8px 0 0;padding:10px;border-radius:10px;background:#070b16;border:1px solid var(--line);color:#b7d6ff;font-size:12px;overflow-x:auto;user-select:all}
+
+/* ---------- Сцена (Пульт превью + Второй экран для зрителей) ---------- */
+#stage{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+  container-type:size;background:#000;user-select:none;box-shadow:0 16px 48px rgba(0,0,0,.55)
+}
+body.solo #stage{position:fixed;inset:0;aspect-ratio:auto;border-radius:0;z-index:50;height:100%;width:100%;box-shadow:none}
+body.solo #wrap>*:not(#stage){display:none!important}
+body.solo #wrap{max-width:none;padding:0;margin:0}
+#stage-bg,#veil{position:absolute;inset:0}
+#veil{background:linear-gradient(180deg,rgba(5,8,22,.48),rgba(5,8,22,.72))}
+
+/* HUD */
+#hud{
+  position:absolute;left:0;right:0;top:0;height:13cqh;
+  display:flex;align-items:center;justify-content:space-between;gap:2cqw;
+  padding:0 2.6cqw;font-weight:800;z-index:3;
+  background:linear-gradient(180deg,rgba(5,8,20,.65),rgba(5,8,20,0))
+}
+#title{font-size:4.2cqh;white-space:nowrap;display:flex;align-items:center;gap:1cqw}
+#hud-mid{display:flex;flex-direction:column;align-items:center;gap:.3cqh;min-width:0}
+#status-txt{font-size:3.5cqh;color:var(--acc);white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#hud-sub{font-size:2.1cqh;color:#dce5ff;opacity:.92;white-space:nowrap;font-variant-numeric:tabular-nums}
+#timer-box{display:flex;align-items:center;gap:1.2cqw}
+.t-pill{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.16);
+  border-radius:1.8cqh;padding:.4cqh 1.8cqw;min-width:10.5cqw;backdrop-filter:blur(4px)
+}
+.t-pill span{font-size:1.45cqh;text-transform:uppercase;letter-spacing:.08em;color:#b8c7ea;font-weight:700}
+.t-pill b{font-size:5.2cqh;line-height:1.05;font-variant-numeric:tabular-nums}
+#timer.hot{color:var(--acc2);animation:blink .6s infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.55}}
+
+/* Основная область контента на сцене */
+#scene-body{position:absolute;left:2.4cqw;right:2.4cqw;top:14cqh;bottom:7cqh;display:flex;gap:2cqw;z-index:2}
+
+/* 1) Лобби (QR + Обратный отсчёт + Кто подключился) */
+#lobby-view{display:flex;width:100%;height:100%;gap:2.5cqw;align-items:stretch}
+.lobby-qr{
+  width:42cqw;flex-shrink:0;background:rgba(8,13,28,.66);border:1px solid rgba(255,255,255,.16);
+  border-radius:2.6cqh;padding:2.6cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px)
+}
+.lobby-qr-frame{background:#fff;border-radius:2cqh;padding:1.6cqh;width:36cqh;height:36cqh;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.lobby-qr-frame svg{width:100%;height:100%;display:block}
+.lobby-cta{font-size:2.7cqh;font-weight:800;margin-top:1.8cqh;text-align:center;color:#fff}
+.lobby-room{font-size:3.2cqh;font-weight:900;color:var(--acc);letter-spacing:.12em;margin-top:.5cqh}
+.lobby-url{font-size:1.7cqh;color:#b8c7ea;margin-top:.5cqh;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+
+.lobby-info{
+  flex:1;min-width:0;display:flex;flex-direction:column;gap:2cqh;justify-content:space-between
+}
+.lobby-hero{
+  background:rgba(8,13,28,.58);border:1px solid rgba(255,255,255,.15);border-radius:2.6cqh;
+  padding:2.5cqh 2.6cqw;display:flex;align-items:center;justify-content:space-between;gap:2cqw;backdrop-filter:blur(6px)
+}
+.big-num{font-size:8.5cqh;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--ok)}
+.big-num small{font-size:3.6cqh;color:#b8c7ea;font-weight:700}
+.big-lbl{font-size:2.2cqh;color:#cbd7f5;margin-top:.6cqh;font-weight:700}
+.lobby-cd-box{text-align:right}
+.lobby-cd{font-size:8.2cqh;font-weight:900;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.lobby-cd.hot{color:var(--acc2)}
+.lobby-roster{
+  flex:1;min-height:0;background:rgba(8,13,28,.5);border:1px solid rgba(255,255,255,.12);
+  border-radius:2.6cqh;padding:2cqh 2cqw;overflow:hidden;display:flex;flex-direction:column;gap:1.2cqh
+}
+.lobby-roster-title{font-size:2.2cqh;font-weight:800;color:#dce5ff;display:flex;justify-content:space-between}
+.lobby-chips{display:flex;flex-wrap:wrap;gap:.8cqh .9cqw;align-content:flex-start;overflow:hidden;flex:1}
+.lchip{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:.55cqh 1.2cqw;font-size:2.1cqh;font-weight:700;
+  white-space:nowrap;max-width:18cqw;overflow:hidden;text-overflow:ellipsis
+}
+
+/* 2) Гонка (Топ-N дорожек + плавная перестановка при обгонах + опциональный QR сбоку) */
+#race-view{display:flex;width:100%;height:100%;gap:2cqw;align-items:stretch}
+#lanes-wrap{flex:1;min-width:0;position:relative;overflow:hidden}
+#lanes{position:relative;width:100%;height:100%;--lh:7cqh;--step:7.6cqh}
+.lane{
+  position:absolute;left:0;right:0;top:0;height:var(--lh);
+  display:flex;align-items:center;gap:1cqw;--p:0;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .25s
+}
+.lane .rk{
+  width:4.4cqw;height:calc(var(--lh)*.78);border-radius:1.1cqh;
+  display:flex;align-items:center;justify-content:center;
+  font-size:calc(var(--lh)*.38);font-weight:900;flex-shrink:0;
+  background:rgba(255,255,255,.12);color:#fff;font-variant-numeric:tabular-nums
+}
+.lane.r1 .rk{background:linear-gradient(135deg,#ffe27a,#d99a00);color:#1a1300}
+.lane.r2 .rk{background:linear-gradient(135deg,#f4f7fa,#9aa5b5);color:#141a24}
+.lane.r3 .rk{background:linear-gradient(135deg,#f0b98a,#ad6022);color:#1e0d00}
+.lane .nm{width:16cqw;font-size:calc(var(--lh)*.37);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.lane .track{
+  flex:1;height:100%;position:relative;background:rgba(255,255,255,.1);
+  border-radius:calc(var(--lh)*.5);border:1px solid rgba(255,255,255,.22);overflow:hidden
+}
+.lane .track:after{content:"";position:absolute;right:0;top:0;bottom:0;width:1cqw;background:repeating-linear-gradient(0deg,#fff 0 6px,#111 6px 12px)}
+.lane .fill{
+  position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*1%);
+  background:linear-gradient(90deg,rgba(255,204,51,.14),rgba(255,204,51,.55));
+  transition:width .35s linear
+}
+.lane.done .fill{background:linear-gradient(90deg,rgba(61,220,151,.22),rgba(61,220,151,.72))}
+.lane .sp{
+  position:absolute;top:50%;left:calc(var(--p)*1%);
+  transform:translate(calc(var(--p)*-1%),-50%);
+  font-size:calc(var(--lh)*.72);line-height:1;
+  transition:left .35s linear,transform .35s linear;z-index:2;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))
+}
+.lane .sp.flip{transform:translate(calc(var(--p)*-1%),-50%) scaleX(-1)}
+.lane .meta-r{width:11.5cqw;display:flex;align-items:center;justify-content:flex-end;gap:.6cqw;font-variant-numeric:tabular-nums;flex-shrink:0}
+.lane .pc{font-size:calc(var(--lh)*.38);font-weight:900;text-align:right}
+.lane .tm{
+  font-size:calc(var(--lh)*.31);font-weight:800;color:#042416;background:var(--ok);
+  padding:.2cqh .6cqw;border-radius:999px;white-space:nowrap
+}
+
+#side-qr{
+  width:19cqw;flex-shrink:0;background:rgba(8,13,28,.7);border:1px solid rgba(255,255,255,.16);
+  border-radius:2.2cqh;padding:1.8cqh 1.2cqw;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1.2cqh;backdrop-filter:blur(6px);text-align:center
+}
+#side-qr-frame{background:#fff;border-radius:1.4cqh;padding:1cqh;width:15cqw;height:15cqw;display:flex;align-items:center;justify-content:center}
+#side-qr-frame svg{width:100%;height:100%;display:block}
+#side-qr .sq-t{font-size:2cqh;font-weight:800;color:#fff;line-height:1.2}
+#side-qr .sq-r{font-size:2.6cqh;font-weight:900;color:var(--acc);letter-spacing:.1em}
+#side-qr .sq-c{font-size:1.7cqh;color:#cbd7f5;font-variant-numeric:tabular-nums}
+
+/* 3) Таблица времени участников (пагинация по 20, до 200 человек) */
+#board-view{
+  width:100%;height:100%;display:flex;flex-direction:column;gap:1.4cqh;
+  background:rgba(8,13,28,.66);border:1px solid rgba(255,255,255,.15);
+  border-radius:2.4cqh;padding:2cqh 2cqw;backdrop-filter:blur(6px)
+}
+.bv-head{display:flex;justify-content:space-between;align-items:center;font-size:2.6cqh;font-weight:800}
+.bv-page{font-size:2.1cqh;color:var(--acc);font-variant-numeric:tabular-nums}
+.bv-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.8cqh 2cqw}
+.bv-row{
+  display:grid;grid-template-columns:4.2cqw 2.8cqw minmax(0,1fr) 9cqw 8.5cqw;
+  align-items:center;gap:.8cqw;padding:0 1.2cqw;border-radius:1.2cqh;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  font-size:2.2cqh;font-variant-numeric:tabular-nums;overflow:hidden
+}
+.bv-row.top1{background:rgba(255,204,51,.2);border-color:rgba(255,204,51,.55)}
+.bv-row.top2{background:rgba(220,230,245,.16);border-color:rgba(220,230,245,.4)}
+.bv-row.top3{background:rgba(240,185,138,.18);border-color:rgba(240,185,138,.45)}
+.bv-row .r{font-weight:900;color:var(--acc)}
+.bv-row .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv-row .p{text-align:right;font-weight:800;color:#dce5ff}
+.bv-row .t{text-align:right;font-weight:900;color:var(--ok);white-space:nowrap}
+.bv-row .t.run{color:var(--muted);font-weight:700}
+
+/* Нижняя строка сцены */
+#foot-bar{
+  position:absolute;left:2.4cqw;right:2.4cqw;bottom:1.4cqh;height:4.4cqh;
+  display:flex;align-items:center;justify-content:space-between;gap:2cqw;
+  font-size:2.1cqh;color:#dce5ff;font-weight:700;z-index:3;font-variant-numeric:tabular-nums
+}
+#foot-bar .pill{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.45cqh 1.4cqw;white-space:nowrap}
+
+/* Оверлей отсчёта и подиума */
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;text-align:center;z-index:6}
+#overlay.dim{background:rgba(4,7,18,.82);backdrop-filter:blur(5px);pointer-events:auto}
+.count{font-size:48cqh;font-weight:900;color:var(--acc);text-shadow:0 0 8cqh rgba(255,204,51,.75);animation:pop .85s ease-out}
+@keyframes pop{from{transform:scale(1.85);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+.go-txt{font-size:22cqh;font-weight:900;color:var(--ok);text-shadow:0 0 6cqh rgba(61,220,151,.8);animation:pop .6s ease-out}
+.podium-wrap{display:flex;width:92cqw;height:80cqh;gap:2.5cqw;align-items:center;justify-content:center}
+.podium{width:54cqw;flex-shrink:0}
+.podium h2{font-size:5.6cqh;margin:0 0 2.5cqh;color:#fff}
+.pcols{display:flex;align-items:flex-end;justify-content:center;gap:1.8cqw}
+.pcol{width:16.5cqw}
+.pcol .e{font-size:8.8cqh;line-height:1.1}
+.pcol .n{font-size:2.9cqh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.3cqh}
+.pcol .v{font-size:2.8cqh;font-weight:900;color:var(--ok);font-variant-numeric:tabular-nums}
+.pcol .b{margin-top:.8cqh;border-radius:1.4cqh 1.4cqh 0 0;font-size:6.5cqh;font-weight:900;color:#1a1300;display:flex;align-items:center;justify-content:center}
+.p1 .b{height:28cqh;background:linear-gradient(#ffe27a,#e0a800)}
+.p2 .b{height:20cqh;background:linear-gradient(#f1f4f8,#9aa5b5)}
+.p3 .b{height:14cqh;background:linear-gradient(#f0b98a,#b56a2c)}
+.fin-list{
+  flex:1;min-width:0;max-height:72cqh;background:rgba(15,23,46,.82);border:1px solid rgba(255,255,255,.16);
+  border-radius:2.2cqh;padding:2cqh 1.8cqw;display:flex;flex-direction:column;gap:.8cqh;text-align:left
+}
+.fin-list h3{margin:0 0 .8cqh;font-size:2.6cqh;color:var(--acc);display:flex;justify-content:space-between}
+.fin-row{
+  display:grid;grid-template-columns:3.5cqw 2.5cqw minmax(0,1fr) 8.5cqw;
+  align-items:center;gap:.6cqw;font-size:2.1cqh;padding:.45cqh .8cqw;border-radius:.9cqh;
+  background:rgba(255,255,255,.06);font-variant-numeric:tabular-nums
+}
+.fin-row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.fin-row .t{text-align:right;font-weight:900;color:var(--ok)}
+.fin-row .t.pct{color:#dce5ff}
+
+#solo-ctrl{position:absolute;right:1cqw;bottom:1cqw;z-index:10;display:flex;gap:6px;opacity:.22;transition:opacity .2s}
+#solo-ctrl:hover{opacity:1}
+#solo-ctrl button{font-size:12px;padding:6px 10px}
+
+/* ---------- Гость (мобильный телефон) ---------- */
+#guest{max-width:440px;margin:0 auto;padding:18px 16px 28px;text-align:center;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start}
+#guest h1{font-size:24px;margin:6px 0 4px}
+.g-sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.g-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+#guest input[type=text]{width:100%;font-size:18px;padding:13px;text-align:center;margin-bottom:12px}
+#g-sprites{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}
+.gs-btn{
+  padding:8px 0;font-size:24px;background:var(--card2);border:2px solid var(--line);
+  border-radius:10px;color:#fff;cursor:pointer
+}
+.gs-btn.on{border-color:var(--acc);background:#1e2b52}
+#g-enter{width:100%;font-size:17px;padding:15px}
+#g-ring{
+  width:176px;height:176px;border-radius:50%;margin:16px auto 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:66px;background:#152042;border:5px solid var(--line);
+  transition:box-shadow .08s,transform .08s,border-color .15s;user-select:none
+}
+#g-ring.live{border-color:var(--acc)}
+#g-ring.boost{border-color:var(--ok);background:#103032}
+#g-ring small{font-size:12px;font-weight:800;letter-spacing:.05em;color:#dce5ff;margin-top:2px}
+#g-status{font-size:20px;font-weight:800;min-height:48px;line-height:1.25}
+.g-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.g-stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.g-stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.g-stat b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--text)}
+.g-stat b.tm{color:var(--ok)}
+.g-stat b.rk{color:var(--acc)}
+#g-mic-hint{font-size:12.5px;color:var(--muted);margin-top:6px;min-height:18px}
+#g-err{color:#ffd2da;font-size:13.5px;margin-top:10px;line-height:1.4}
+.g-conn{font-size:11.5px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ==================== ПУЛЬТ ВЕДУЩЕГО И СЦЕНА ==================== -->
+<div id="wrap">
+  <div class="topbar" id="host-header">
+    <h1>🏁 Ёлки-Гонки — пульт ведущего (до 200)</h1>
+    <div class="row">
+      <div id="conn-badge" class="badge"><span class="dot"></span><span id="conn-badge-txt">Проверка связи…</span></div>
+      <button id="btn-sound" class="secondary sm">🔊 Звук: Вкл</button>
+    </div>
+  </div>
+
+  <!-- Превью сцены (в режиме ?screen=ROOM занимает 100% окна) -->
+  <div id="stage">
+    <div id="stage-bg"></div>
+    <div id="veil"></div>
+
+    <div id="hud">
+      <div id="title">🏁 Ёлки-Гонки</div>
+      <div id="hud-mid">
+        <div id="status-txt">Подключайтесь по QR</div>
+        <div id="hud-sub">Участников: 0 / 200</div>
+      </div>
+      <div id="timer-box">
+        <div class="t-pill" id="elapsed-pill" hidden><span>Прошло</span><b id="elapsed-val">00.0</b></div>
+        <div class="t-pill"><span id="timer-lbl">Таймер</span><b id="timer">30</b></div>
+      </div>
+    </div>
+
+    <div id="scene-body">
+      <!-- Вид 1: Лобби с большим QR и обратным отсчётом до старта -->
+      <div id="lobby-view">
+        <div class="lobby-qr">
+          <div class="lobby-qr-frame" id="stage-qr"></div>
+          <div class="lobby-cta">Сканируйте и управляйте голосом!</div>
+          <div class="lobby-room">КОМНАТА: <span id="stage-room">----</span></div>
+          <div class="lobby-url" id="stage-url"></div>
+        </div>
+        <div class="lobby-info">
+          <div class="lobby-hero">
+            <div>
+              <div class="big-num"><span id="lobby-count">0</span><small> / 200</small></div>
+              <div class="big-lbl">Участников готово к старту</div>
+            </div>
+            <div class="lobby-cd-box" id="lobby-cd-wrap" hidden>
+              <div class="big-lbl" style="margin:0 0 .5cqh">До начала старта</div>
+              <div class="lobby-cd" id="lobby-cd">00:00</div>
+            </div>
+          </div>
+          <div class="lobby-roster">
+            <div class="lobby-roster-title">
+              <span>Подключённые участники</span>
+              <span id="lobby-more" style="color:var(--acc)"></span>
+            </div>
+            <div class="lobby-chips" id="lobby-chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вид 2: Гонка (Топ-N с временем каждого финишёра + опциональный QR) -->
+      <div id="race-view" hidden>
+        <div id="lanes-wrap"><div id="lanes"></div></div>
+        <div id="side-qr" hidden>
+          <div id="side-qr-frame"></div>
+          <div class="sq-t">Вступай голосом!</div>
+          <div class="sq-r" id="side-room">----</div>
+          <div class="sq-c" id="side-count">0 / 200</div>
+        </div>
+      </div>
+
+      <!-- Вид 3: Таблица времени участников (пагинация по 20, все до 200) -->
+      <div id="board-view" hidden>
+        <div class="bv-head">
+          <span>⏱ Время и прогресс участников</span>
+          <span class="bv-page" id="bv-page">Стр. 1 / 1</span>
+        </div>
+        <div class="bv-grid" id="bv-grid"></div>
+      </div>
+    </div>
+
+    <div id="foot-bar">
+      <div class="pill" id="fb-left">🎤 Управление: голос с телефона</div>
+      <div class="pill" id="fb-right">Финишировали: 0 / 0</div>
+    </div>
+
+    <div id="overlay"></div>
+
+    <div id="solo-ctrl" hidden>
+      <button id="solo-full" class="secondary">⛶ Полный экран (F)</button>
+      <button id="solo-x" class="secondary">✕ Назад к пульту (Esc)</button>
+    </div>
+  </div>
+
+  <!-- Панель управления ведущего -->
+  <div class="grid" id="panel">
+    <div class="card">
+      <h3>Управление заездом <span id="p-counter" style="color:var(--ok)">0 / 200</span></h3>
+      <div class="row" style="margin-bottom:8px">
+        <button id="btn-start" class="big ok">СТАРТ (3-2-1)</button>
+        <button id="btn-stop" class="big danger">Стоп</button>
+        <button id="btn-reset" class="secondary">Сброс</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <button id="btn-screen" class="secondary" style="flex:1">🖥 Открыть 2-й экран для зрителей</button>
+        <button id="btn-solo" class="secondary">Здесь на весь экран</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <label class="chk"><input id="chk-stop-first" type="checkbox"> Стоп по 1-му финишу (иначе все бегут до конца таймера)</label>
+      </div>
+      <div class="row" style="margin-bottom:6px">
+        <button id="btn-bots4" class="secondary sm">+4 бота</button>
+        <button id="btn-bots20" class="secondary sm">+20 ботов</button>
+        <button id="btn-bots50" class="secondary sm">+50 ботов</button>
+        <button id="btn-clear" class="secondary sm">Очистить всех</button>
+        <button id="btn-csv" class="secondary sm">⬇ CSV</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="p-filter" type="text" placeholder="Поиск участника…" style="flex:1;padding:6px 10px;font-size:13px">
+      </div>
+      <div id="players" class="players-box"></div>
+      <div id="host-log" class="muted" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card">
+      <h3>2-й экран и таймеры</h3>
+      <div class="muted" style="margin-bottom:6px">Что показывать зрителям на 2-м экране:</div>
+      <div class="row" style="margin-bottom:10px" id="smode-btns">
+        <button class="secondary sm active" data-m="auto">Авто (QR → Гонка → Топ)</button>
+        <button class="secondary sm" data-m="lobby">QR + Отсчёт</button>
+        <button class="secondary sm" data-m="race">Гонка + Время</button>
+        <button class="secondary sm" data-m="board">Таблица всех (200)</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <span class="muted">QR на трассе:</span>
+        <select id="qr-policy" style="padding:5px 8px;font-size:13px">
+          <option value="lobby">Только до старта</option>
+          <option value="always" selected>Всегда сбоку во время гонки</option>
+          <option value="never">Скрывать на гонке</option>
+        </select>
+        <span class="muted">Дорожек:</span>
+        <select id="top-n" style="padding:5px 8px;font-size:13px">
+          <option value="8">Топ-8</option>
+          <option value="10" selected>Топ-10</option>
+          <option value="12">Топ-12</option>
+          <option value="15">Топ-15</option>
+          <option value="20">Топ-20</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <button id="btn-prev-pg" class="secondary sm">◀ Стр.</button>
+        <button id="btn-next-pg" class="secondary sm">Стр. ▶</button>
+        <label class="chk"><input id="chk-autoscroll" type="checkbox" checked> Автолистание таблицы</label>
+      </div>
+      <div class="muted" style="margin:6px 0 4px"><b>Обратный отсчёт ДО старта (на экране с QR):</b></div>
+      <div class="row" style="margin-bottom:8px">
+        <button class="secondary sm cdq" data-s="30">30 с</button>
+        <button class="secondary sm cdq" data-s="60">1 мин</button>
+        <button class="secondary sm cdq" data-s="120">2 мин</button>
+        <button class="secondary sm cdq" data-s="180">3 мин</button>
+        <button class="secondary sm cdq" data-s="0">Убрать</button>
+        <label class="chk"><input id="chk-autostart" type="checkbox"> Автостарт по 0</label>
+      </div>
+      <div class="muted" style="margin:6px 0 4px"><b>Длительность самой гонки: <span id="dur-val">45</span> сек</b></div>
+      <input id="dur" type="range" min="15" max="120" value="45">
+      <div class="row" style="margin-top:6px">
+        <button class="secondary sm durq" data-d="20">20 с</button>
+        <button class="secondary sm durq" data-d="30">30 с</button>
+        <button class="secondary sm durq" data-d="45">45 с</button>
+        <button class="secondary sm durq" data-d="60">60 с</button>
+        <button class="secondary sm durq" data-d="90">90 с</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Голос и порог крика (для зала и телефонов)</h3>
+      <div class="row" style="margin-bottom:8px">
+        <input id="local-name" type="text" placeholder="Микрофон ведущего / зал" maxlength="18" style="flex:1">
+        <button id="btn-local" class="secondary">🎤 Добавить</button>
+      </div>
+      <div class="row"><span class="muted">Уровень</span><div class="meter"><i id="mic-bar"></i><u id="mic-thr"></u></div><span id="mic-pct" class="muted" style="width:36px;text-align:right">0%</span></div>
+      <div class="muted" style="margin-top:8px">Порог крика (синхронизируется на все телефоны гостей): <b id="thr-val">0.22</b></div>
+      <input id="sens" type="range" min="0" max="100" value="65">
+      <div class="muted" style="margin-top:4px">Выше значение — легче разгоняться тише; ниже — защита от фоновой музыки и шума зала.</div>
+      <div class="row" style="margin-top:10px">
+        <label class="chk"><input id="chk-guest-pick" type="checkbox" checked> Гости выбирают болид сами</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Фон экрана и болиды</h3>
+      <div id="bg-presets" class="row" style="margin-bottom:8px"></div>
+      <div class="row" style="margin-bottom:8px">
+        <input id="bg-url" type="url" placeholder="https://... ссылка на фон" style="flex:1">
+        <button id="btn-bg-url" class="secondary sm">OK</button>
+        <button id="btn-bg-file" class="secondary sm">📁 С ПК</button>
+        <input id="bg-file" type="file" accept="image/*" hidden>
+      </div>
+      <div class="row">
+        <select id="sprite-select" style="flex:1"></select>
+        <label class="chk"><input id="sprite-random" type="checkbox" checked> Случайные</label>
+      </div>
+      <div class="muted" style="margin-top:6px">Файл с ПК виден только на этом компьютере; для второго экрана на другом устройстве используйте ссылку.</div>
+    </div>
+
+    <div class="card wide">
+      <h3>Подключение гостей с телефонов (QR-код, GitHub Pages, Firebase)</h3>
+      <div class="row" style="margin-bottom:8px">
+        <input id="db-url" type="url" placeholder="https://...firebasedatabase.app" style="flex:2;min-width:240px">
+        <button id="btn-db" class="secondary">Сохранить БД</button>
+        <button id="btn-test-conn" class="ok">Диагностика связи</button>
+        <button id="btn-new-room" class="secondary">Новая комната</button>
+        <button id="btn-test-guest" class="secondary">Открыть тест гостя</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <span class="muted">Базовый адрес сайта (необязательно, если запускаете локально, а гости открывают с GitHub Pages):</span>
+        <input id="base-override" type="url" placeholder="Авто (текущий адрес)" style="flex:1;min-width:220px">
+        <button id="btn-base" class="secondary sm">Применить</button>
+      </div>
+      <div id="file-warn" class="warnbox" hidden>
+        ⚠ Файл открыт локально с диска (<code>file:///</code>). Телефоны не смогут открыть такую ссылку, а браузеры блокируют микрофон без HTTPS! Загрузите этот файл как <b>index.html</b> на <b>GitHub Pages</b> (или Netlify / Vercel) и открывайте пульт уже по адресу <code>https://...</code>.
+      </div>
+      <div class="qr-host">
+        <div id="qr-target"></div>
+        <div style="flex:1;min-width:260px">
+          <div class="row" style="margin-bottom:6px">
+            <span class="muted">Комната: <b id="room-code" style="color:var(--acc);font-size:15px"></b></span>
+            <button id="btn-copy-link" class="secondary sm">Копировать ссылку гостя</button>
+            <button id="btn-copy-screen" class="secondary sm">Копировать ссылку 2-го экрана</button>
+          </div>
+          <input id="join-link" type="text" readonly style="width:100%;font-size:13px">
+          <div id="conn-log" class="muted" style="margin-top:8px;white-space:pre-line"></div>
+          <details style="margin-top:8px">
+            <summary class="muted" style="cursor:pointer;color:var(--info)">Показать правила Firebase Realtime Database (если ошибка 401/403)</summary>
+            <pre class="rules">{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}</pre>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ГОСТЬ (МОБИЛЬНОЕ УСТРОЙСТВО) ==================== -->
+<div id="guest" hidden>
+  <h1>🏁 Ёлки-Гонки</h1>
+  <div class="g-sub">Комната <b id="g-room" style="color:var(--acc)"></b> · Управление голосом</div>
+
+  <div id="g-join" class="g-card">
+    <input id="g-name" type="text" placeholder="Ваше имя или № стола" maxlength="18" autocomplete="off">
+    <div class="muted" style="margin-bottom:6px">Выберите свой болид:</div>
+    <div id="g-sprites"></div>
+    <button id="g-enter" class="big ok">Войти и включить микрофон 🎤</button>
+    <div id="g-inapp-warn" class="warnbox" hidden>
+      Похоже, ссылка открыта во встроенном браузере (Telegram / VK / камера). Если микрофон не включается — откройте её в обычном <b>Safari</b> или <b>Chrome</b>.
+      <div style="margin-top:8px"><button id="g-copy-self" class="secondary sm">Скопировать ссылку</button></div>
+    </div>
+  </div>
+
+  <div id="g-play" class="g-card" hidden>
+    <div id="g-status">Ждём ведущего…</div>
+    <div id="g-ring">
+      <span id="g-ring-em">🎤</span>
+      <small id="g-ring-lbl">МИКРОФОН</small>
+    </div>
+    <div class="row" style="margin-bottom:4px">
+      <span class="muted" style="font-size:11.5px">Голос</span>
+      <div class="meter" style="height:14px"><i id="g-mic-bar"></i><u id="g-thr"></u></div>
+    </div>
+    <div id="g-mic-hint">Говорите или кричите громче белой черты!</div>
+
+    <div class="g-stats">
+      <div class="g-stat"><span>Прогресс</span><b id="g-pc">0%</b></div>
+      <div class="g-stat"><span>Время</span><b id="g-time" class="tm">0.0 с</b></div>
+      <div class="g-stat"><span>Место</span><b id="g-rank" class="rk">—</b></div>
+    </div>
+    <div class="meter" style="height:14px"><i id="g-bar" style="background:linear-gradient(90deg,var(--acc),var(--ok))"></i></div>
+    <div id="g-rejoin" hidden style="margin-top:12px">
+      <button id="btn-rejoin" class="secondary">Войти в комнату снова</button>
+    </div>
+    <div class="g-conn" id="g-conn">Подключено к игре</div>
+  </div>
+
+  <div id="g-err"></div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   НАСТРОЙКА ПО УМОЛЧАНИЮ:
+   Вставьте сюда URL вашей Firebase Realtime Database.
+   Если он совпадает с DEFAULT_DB, QR-ссылка получается ультра-короткой!
+   ===================================================================== */
+const DEFAULT_DB = "https://elki-gonki-default-rtdb.europe-west1.firebasedatabase.app";
+const MAX_PLAYERS = 200;
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const MODE = qs.has("join") ? "guest" : qs.has("screen") ? "screen" : "host";
+
+function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){} return null; }
+function ss(k, v){ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); }catch(e){} return null; }
+function code(n){ const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<n;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+const cleanDb = u => (u||"").trim().replace(/\/+$/,"").replace(/\.json$/,"");
+const cleanBase = u => (u||"").trim().split(/[?#]/)[0];
+
+let DB = cleanDb(qs.get("db") || (MODE==="host" ? ls("eg_db") : "") || DEFAULT_DB);
+let ROOM = (qs.get("join") || qs.get("screen") || "").replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,10);
+if(MODE==="host"){ ROOM = (ls("eg_room") || code(4)).replace(/[^A-Za-z0-9]/g,"").toUpperCase(); ls("eg_room", ROOM); }
+if(!ROOM) ROOM = "MAIN";
+let BASE = (MODE==="host" && ls("eg_base")) ? cleanBase(ls("eg_base")) : cleanBase(location.href);
+
+// [эмодзи, название, зеркалить ли по горизонтали для движения вправо]
+const SPR = [
+  ["🛷","Сани",1],["🦌","Олень",1],["🎄","Ёлка",0],["🎅","Дед Мороз",0],
+  ["⛄","Снеговик",0],["🎁","Подарок",0],["🏎️","Болид",1],["🚀","Ракета",0],
+  ["🏍️","Мотоцикл",1],["🥂","Бокалы",0],["⭐","Звезда",0],["⚡","Молния",0]
+];
+const BGS = [
+  ["Зимняя ночь","radial-gradient(circle at 20% 20%,#2d61ad 0,transparent 48%),linear-gradient(160deg,#081530,#14366e 60%,#071024)"],
+  ["Золотой год","radial-gradient(circle at 80% 10%,#ffd56a 0,transparent 44%),linear-gradient(150deg,#2e1b00,#9e6f08 56%,#352000)"],
+  ["Неон Диско","radial-gradient(circle at 15% 85%,rgba(0,229,255,.4) 0,transparent 45%),linear-gradient(135deg,#7a0099,#2624a6 52%,#006d8c)"],
+  ["Изумруд","radial-gradient(circle at 72% 80%,#2fd18e 0,transparent 45%),linear-gradient(160deg,#012418,#085c3d 60%,#01140d)"],
+  ["Бордо","radial-gradient(circle at 30% 30%,#ff98b6 0,transparent 45%),linear-gradient(150deg,#4a0926,#9e154c 60%,#2e0518)"],
+  ["Арена Драйв","repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 18px,transparent 18px 36px),linear-gradient(160deg,#151518,#941717 60%,#0f0f12)"]
+];
+
+function fmtTime(ms){
+  if(ms==null || !isFinite(ms) || ms<0) return "—";
+  return (ms/1000).toFixed(2)+" с";
+}
+function fmtClock(sec){
+  sec = Math.max(0, Math.ceil(sec));
+  const m = Math.floor(sec/60), s = sec%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function fmtSec1(ms){
+  return Math.max(0, ms/1000).toFixed(1);
+}
+function buildJoinLink(){
+  const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : "";
+  return BASE + "?join=" + ROOM + useDb;
+}
+function buildScreenLink(){
+  const useDb = DB && DB !== DEFAULT_DB ? "&db="+encodeURIComponent(DB) : "";
+  return BASE + "?screen=" + ROOM + useDb;
+}
+
+/* ---------- Звуковые эффекты (без внешних файлов) ---------- */
+const Sfx = {
+  enabled: true, ac: null,
+  unlock(){
+    if(!this.enabled) return;
+    try{
+      if(!this.ac){ const AC = window.AudioContext || window.webkitAudioContext; if(AC) this.ac = new AC(); }
+      if(this.ac && this.ac.state==="suspended") this.ac.resume().catch(()=>{});
+    }catch(e){}
+  },
+  tone(freq, dur, type="sine", vol=0.14, delay=0){
+    if(!this.enabled || !this.ac || this.ac.state!=="running") return;
+    try{
+      const t = this.ac.currentTime + delay;
+      const o = this.ac.createOscillator(), g = this.ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+      o.connect(g); g.connect(this.ac.destination);
+      o.start(t); o.stop(t+dur+0.02);
+    }catch(e){}
+  },
+  beep(){ this.tone(520, 0.16, "triangle", 0.16); },
+  go(){ this.tone(660, 0.12, "triangle", 0.16, 0); this.tone(880, 0.28, "triangle", 0.2, 0.08); },
+  finish(){
+    this.tone(523.25, 0.18, "triangle", 0.15, 0);
+    this.tone(659.25, 0.18, "triangle", 0.15, 0.12);
+    this.tone(783.99, 0.22, "triangle", 0.16, 0.24);
+    this.tone(1046.5, 0.48, "triangle", 0.18, 0.36);
+  }
+};
+document.addEventListener("pointerdown", ()=>Sfx.unlock(), {passive:true});
+
+/* ---------- Локальный канал + Firebase REST (работает с 200 гостями без лимита SSE!) ---------- */
+let bc = null;
+try{ bc = new BroadcastChannel("elki-gonki-v2-"+ROOM); }catch(e){}
+function fb(method, path, data){
+  const url = DB + path + ".json";
+  const opt = { method, cache: "no-store" };
+  if(data !== undefined) opt.body = JSON.stringify(data);
+  return fetch(url, opt);
+}
+function fbErrorText(status){
+  if(status===401 || status===403) return "Ошибка "+status+": нет доступа к Firebase. Скорее всего истекли тестовые правила (30 дней). Вставьте правила .read/.write: true в Firebase Console → Realtime Database → Rules.";
+  if(status===404) return "Ошибка 404: база не найдена. Проверьте URL Firebase Realtime Database.";
+  if(status===423 || status===429) return "Ошибка "+status+": превышен лимит запросов или трафика Firebase.";
+  return "Ошибка Firebase HTTP "+status+".";
+}
+
+/* ---------- Микрофон (мобильные Safari/Chrome) ---------- */
+const Mic = {
+  level: 0, on: false, ac: null, stream: null, timer: null,
+  async start(){
+    if(this.on){
+      if(this.ac && this.ac.state==="suspended") await this.ac.resume().catch(()=>{});
+      return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      throw new Error(location.protocol!=="https:" && location.hostname!=="localhost" && location.hostname!=="127.0.0.1"
+        ? "Для микрофона нужен адрес https:// (загрузите на GitHub Pages)."
+        : "Микрофон недоступен. Откройте ссылку в Safari или Chrome (не во встроенном браузере).");
+    }
+    let st;
+    try{
+      st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:false, noiseSuppression:false, autoGainControl:false } });
+    }catch(e){
+      if(e.name==="OverconstrainedError" || e.name==="TypeError"){
+        st = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } else throw e;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = new AC();
+    if(ac.state==="suspended") await ac.resume().catch(()=>{});
+    const an = ac.createAnalyser();
+    an.fftSize = 1024;
+    ac.createMediaStreamSource(st).connect(an);
+    const buf = new Float32Array(an.fftSize);
+    this.ac = ac; this.stream = st; this.on = true;
+    this.timer = setInterval(()=>{
+      if(ac.state==="suspended") return;
+      an.getFloatTimeDomainData(buf);
+      let s = 0;
+      for(let i=0;i<buf.length;i++) s += buf[i]*buf[i];
+      const rms = Math.min(1, Math.sqrt(s/buf.length)*3.8);
+      this.level = this.level*0.58 + rms*0.42;
+    }, 50);
+    const wake = ()=>{ if(this.ac && this.ac.state==="suspended") this.ac.resume().catch(()=>{}); };
+    document.addEventListener("touchstart", wake, {passive:true});
+    document.addEventListener("click", wake, {passive:true});
+    document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) wake(); });
+  }
+};
+// Скорость (% в секунду для базовой длительности 30 с)
+const voiceSpeed = (lvl, thr) => lvl < thr ? 0 : (1.8 + 7.2 * ((lvl - thr) / Math.max(0.15, 1 - thr)));
+
+/* ---------- QR-код (ISO/IEC 18004, версии 1–12, уровень L, проверено) ---------- */
+function makeQR(text){
+  const bytes = Array.from(new TextEncoder().encode(text));
+  // [totalCodewords, ecPerBlock, b1, d1, b2, d2]
+  const T = [
+    null,
+    [26,7,1,19,0,0],
+    [44,10,1,34,0,0],
+    [70,15,1,55,0,0],
+    [100,20,1,80,0,0],
+    [134,26,1,108,0,0],
+    [172,18,2,68,0,0],
+    [196,20,2,78,0,0],
+    [242,24,2,97,0,0],
+    [292,30,2,116,0,0],
+    [346,18,2,68,2,69],
+    [404,20,4,81,0,0],
+    [466,24,2,92,2,93]
+  ];
+  const AL = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58]];
+  let ver = 0, dataLen = 0;
+  for(let v=1;v<T.length;v++){
+    const d = T[v][2]*T[v][3] + T[v][4]*T[v][5];
+    const hdr = v<=9 ? 2 : 3;
+    if(bytes.length <= d - hdr){ ver = v; dataLen = d; break; }
+  }
+  if(!ver) return null;
+  const bits = [];
+  const put = (val, n)=>{ for(let i=n-1;i>=0;i--) bits.push((val>>>i)&1); };
+  put(4, 4);
+  put(bytes.length, ver<=9 ? 8 : 16);
+  bytes.forEach(b=>put(b, 8));
+  put(0, Math.min(4, dataLen*8 - bits.length));
+  while(bits.length%8) bits.push(0);
+  const data = [];
+  for(let i=0;i<bits.length;i+=8){ let b=0; for(let j=0;j<8;j++) b=(b<<1)|bits[i+j]; data.push(b); }
+  for(let pad=0xEC; data.length<dataLen; pad^=0xEC^0x11) data.push(pad);
+
+  const mul = (x,y)=>{ let z=0; for(let i=7;i>=0;i--){ z=(z<<1)^((z>>>7)*0x11D); z^=((y>>>i)&1)*x; } return z; };
+  const [,ecLen,b1,d1,b2,d2] = T[ver];
+  const div = new Array(ecLen).fill(0); div[ecLen-1]=1;
+  let root = 1;
+  for(let i=0;i<ecLen;i++){
+    for(let j=0;j<ecLen;j++){ div[j]=mul(div[j],root); if(j+1<ecLen) div[j]^=div[j+1]; }
+    root = mul(root, 2);
+  }
+  const blocks = [], ecs = [];
+  let off = 0;
+  const counts = [];
+  for(let i=0;i<b1;i++) counts.push(d1);
+  for(let i=0;i<b2;i++) counts.push(d2);
+  for(const len of counts){
+    const d = data.slice(off, off+len); off += len;
+    const r = new Array(ecLen).fill(0);
+    for(const x of d){ const f=x^r.shift(); r.push(0); for(let i=0;i<ecLen;i++) r[i]^=mul(div[i],f); }
+    blocks.push(d); ecs.push(r);
+  }
+  const cw = [];
+  const maxD = Math.max(d1, d2);
+  for(let i=0;i<maxD;i++) for(let b=0;b<blocks.length;b++) if(i<blocks[b].length) cw.push(blocks[b][i]);
+  for(let i=0;i<ecLen;i++) for(let b=0;b<ecs.length;b++) cw.push(ecs[b][i]);
+
+  const n = ver*4+17, M=[], F=[];
+  for(let i=0;i<n;i++){ M.push(new Array(n).fill(0)); F.push(new Array(n).fill(0)); }
+  const set = (x,y,v)=>{ M[y][x]=v?1:0; F[y][x]=1; };
+  for(let i=0;i<n;i++){ set(6,i,i%2===0); set(i,6,i%2===0); }
+  const finder = (cx,cy)=>{
+    for(let dy=-4;dy<=4;dy++) for(let dx=-4;dx<=4;dx++){
+      const x=cx+dx, y=cy+dy; if(x<0||x>=n||y<0||y>=n) continue;
+      const d = Math.max(Math.abs(dx), Math.abs(dy)); set(x,y,d!==2&&d!==4);
+    }
+  };
+  finder(3,3); finder(n-4,3); finder(3,n-4);
+  const al = AL[ver], k = al.length;
+  for(let i=0;i<k;i++) for(let j=0;j<k;j++){
+    if((i===0&&j===0)||(i===0&&j===k-1)||(i===k-1&&j===0)) continue;
+    for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++) set(al[i]+dx, al[j]+dy, Math.max(Math.abs(dx),Math.abs(dy))!==1);
+  }
+  const fd = (1<<3)|0;
+  let rem = fd; for(let i=0;i<10;i++) rem=(rem<<1)^((rem>>>9)*0x537);
+  const fbits = ((fd<<10)|rem)^0x5412, g = i=>(fbits>>>i)&1;
+  for(let i=0;i<=5;i++) set(8,i,g(i));
+  set(8,7,g(6)); set(8,8,g(7)); set(7,8,g(8));
+  for(let i=9;i<15;i++) set(14-i,8,g(i));
+  for(let i=0;i<8;i++) set(n-1-i,8,g(i));
+  for(let i=8;i<15;i++) set(8,n-15+i,g(i));
+  set(8,n-8,1);
+  if(ver>=7){
+    let r = ver; for(let i=0;i<12;i++) r=(r<<1)^((r>>>11)*0x1F25);
+    const vb = (ver<<12)|r;
+    for(let i=0;i<18;i++){ const bit=(vb>>>i)&1, a=n-11+i%3, b=Math.floor(i/3); set(a,b,bit); set(b,a,bit); }
+  }
+  let bi = 0;
+  for(let right=n-1; right>=1; right-=2){
+    if(right===6) right=5;
+    for(let vert=0;vert<n;vert++) for(let j=0;j<2;j++){
+      const x = right-j, up = ((right+1)&2)===0, y = up ? n-1-vert : vert;
+      if(!F[y][x] && bi<cw.length*8){ M[y][x]=(cw[bi>>>3]>>>(7-(bi&7)))&1; bi++; }
+    }
+  }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(!F[y][x] && (x+y)%2===0) M[y][x]^=1;
+  return M;
+}
+function qrSvg(text){
+  const M = makeQR(text); if(!M) return "";
+  const n = M.length, q = 4;
+  let d = "";
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(M[y][x]) d += "M"+(x+q)+" "+(y+q)+"h1v1h-1z";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+}
+
+/* ---------- Общая отрисовка сцены (Пульт превью + 2-й экран) ---------- */
+let bgKey = "", stageQrKey = "", lastLaneEls = {}, lastSfxKey = "", boardPageLocal = 0, lastAutoPg = 0, lastLobbyKey = "";
+function setBg(bg){
+  bg = bg || {t:"preset", v:0};
+  const k = bg.t+":"+bg.v; if(k===bgKey) return; bgKey = k;
+  const el = $("stage-bg");
+  if(bg.t==="preset") el.style.background = (BGS[bg.v]||BGS[0])[1];
+  else if(bg.t==="url" && /^https?:\/\//i.test(bg.v)) el.style.background = 'center / cover no-repeat url("'+String(bg.v).replace(/"/g,"%22")+'")';
+  else if(bg.t==="file" && /^data:image\//.test(bg.v)) el.style.background = 'center / cover no-repeat url("'+String(bg.v)+'")';
+  else el.style.background = BGS[0][1];
+}
+function sortPlayers(ps){
+  return ps.slice().sort((a,b)=>{
+    const af = a.ft!=null, bf = b.ft!=null;
+    if(af && bf) return a.ft - b.ft;
+    if(af) return -1;
+    if(bf) return 1;
+    if((b.p||0) !== (a.p||0)) return (b.p||0) - (a.p||0);
+    return (a.o||0) - (b.o||0);
+  });
+}
+function ensureStageQr(link, room){
+  const k = link + "|" + room;
+  if(k === stageQrKey) return;
+  stageQrKey = k;
+  const svg = qrSvg(link) || '<span style="color:#111;font-size:12px">Длинная ссылка</span>';
+  $("stage-qr").innerHTML = svg;
+  $("side-qr-frame").innerHTML = svg;
+  $("stage-room").textContent = room;
+  $("side-room").textContent = room;
+  $("stage-url").textContent = link.replace(/^https?:\/\//,"");
+}
+
+function renderStage(v, isScreenWindow){
+  const st = v.status || "idle";
+  const ps = v.players || [];
+  const total = ps.length;
+  const finished = ps.filter(p=>p.ft!=null).length;
+  const sorted = sortPlayers(ps);
+  const topN = v.topN || 10;
+  const link = v.joinLink || buildJoinLink();
+  ensureStageQr(link, v.room || ROOM);
+
+  // Звук при смене отсчёта / старта / финиша (только на активном экране, чтобы не дублировать!)
+  const sfxKey = (isScreenWindow ? "S" : "H") + ":" + st + ":" + (v.count||0) + ":" + (v.raceId||0);
+  if(isScreenWindow && sfxKey !== lastSfxKey){
+    lastSfxKey = sfxKey;
+    if(st==="countdown" && v.count>=1 && v.count<=3) Sfx.beep();
+    else if(st==="running" && (v.elapsedMs||0)<1200) Sfx.go();
+    else if(st==="finished") Sfx.finish();
+  }
+
+  // Выбор текущего вида 2-го экрана
+  let mode = v.screenMode || "auto";
+  if(mode==="auto"){
+    if(st==="idle") mode = "lobby";
+    else mode = "race";
+  }
+
+  // HUD
+  const showElapsed = (st==="running" || st==="finished");
+  $("elapsed-pill").hidden = !showElapsed;
+  $("elapsed-val").textContent = fmtSec1(v.elapsedMs||0);
+
+  if(st==="idle" && (v.lobbyLeftMs||0) > 0){
+    $("timer-lbl").textContent = "Старт через";
+    $("timer").textContent = fmtClock((v.lobbyLeftMs||0)/1000);
+    $("timer").classList.toggle("hot", (v.lobbyLeftMs||0) <= 10000);
+  } else {
+    $("timer-lbl").textContent = st==="running" ? "Осталось" : "Гонка";
+    const left = Math.ceil(v.left||0);
+    $("timer").textContent = left;
+    $("timer").classList.toggle("hot", st==="running" && left<=5);
+  }
+
+  $("status-txt").textContent =
+    st==="running" ? "КРИЧИТЕ В ТЕЛЕФОНЫ! 📣" :
+    st==="countdown" ? "ПРИГОТОВИЛИСЬ!" :
+    st==="finished" ? "ФИНИШ! ИТОГИ ЗАЕЗДА" :
+    (v.lobbyLeftMs||0) > 0 ? "УСПЕЙТЕ ПОДКЛЮЧИТЬСЯ!" : "СКАНИРУЙТЕ QR-КОД!";
+  $("hud-sub").textContent = "Участников: " + total + " / " + MAX_PLAYERS + (st!=="idle" ? " · Финишировали: " + finished : "");
+  $("fb-right").textContent = "Финишировали: " + finished + " / " + total;
+  $("fb-left").textContent = st==="running"
+    ? "🎤 Голосовая гонка · Время фиксируется каждому на 100%"
+    : st==="finished" ? "🏆 Топ-3 на подиуме · Полное время в таблице"
+    : "🎤 Управление голосом со смартфонов · Комната " + (v.room || ROOM);
+
+  // Переключение секций
+  $("lobby-view").hidden = mode !== "lobby";
+  $("race-view").hidden = mode !== "race";
+  $("board-view").hidden = mode !== "board";
+
+  // 1) ЛОББИ (QR + Отсчёт + Участники)
+  if(mode==="lobby"){
+    $("lobby-count").textContent = total;
+    const hasCd = (v.lobbyLeftMs||0) > 0;
+    $("lobby-cd-wrap").hidden = !hasCd;
+    if(hasCd){
+      $("lobby-cd").textContent = fmtClock(v.lobbyLeftMs/1000);
+      $("lobby-cd").classList.toggle("hot", v.lobbyLeftMs <= 10000);
+    }
+    const showMax = 36;
+    const latest = ps.slice(-showMax).reverse();
+    const lk = latest.map(p=>p.id+":"+p.s+":"+p.n).join("|") + "#" + total;
+    if(lk !== lastLobbyKey){
+      lastLobbyKey = lk;
+      $("lobby-chips").innerHTML = latest.length
+        ? latest.map(p=>'<span class="lchip">'+(SPR[p.s]||SPR[0])[0]+" "+esc(p.n)+"</span>").join("")
+        : '<span class="lchip" style="opacity:.65">Ждём первых участников…</span>';
+      $("lobby-more").textContent = total > showMax ? ("+ ещё " + (total - showMax)) : "";
+    }
+  }
+
+  // 2) ГОНКА (Топ-N с плавными обгонами и точным временем)
+  if(mode==="race"){
+    const qrPol = v.qrPolicy || "always";
+    const showSideQr = qrPol==="always" || (qrPol==="lobby" && st==="idle");
+    $("side-qr").hidden = !showSideQr;
+    $("side-count").textContent = total + " / " + MAX_PLAYERS;
+
+    const vis = sorted.slice(0, topN);
+    const count = Math.max(1, vis.length);
+    const wrapH = 78; // приблизительная доступная высота в cqh
+    const step = Math.min(11.5, wrapH / count);
+    const lh = Math.max(3.2, step * 0.86);
+    const lanes = $("lanes");
+    lanes.style.setProperty("--lh", lh.toFixed(2)+"cqh");
+    lanes.style.setProperty("--step", step.toFixed(2)+"cqh");
+
+    const alive = new Set();
+    vis.forEach((p, idx)=>{
+      alive.add(p.id);
+      let el = lastLaneEls[p.id];
+      if(!el){
+        el = document.createElement("div");
+        el.className = "lane";
+        el.innerHTML = '<div class="rk"></div><div class="nm"></div><div class="track"><div class="fill"></div><div class="sp"></div></div><div class="meta-r"><span class="tm" hidden></span><span class="pc"></span></div>';
+        lastLaneEls[p.id] = el;
+        lanes.appendChild(el);
+      }
+      el.classList.toggle("r1", idx===0);
+      el.classList.toggle("r2", idx===1);
+      el.classList.toggle("r3", idx===2);
+      el.classList.toggle("done", p.ft!=null);
+      el.style.transform = "translateY("+(idx*step).toFixed(2)+"cqh)";
+      el.style.setProperty("--p", (+p.p||0).toFixed(1));
+      el.children[0].textContent = idx+1;
+      el.children[1].textContent = p.n;
+      const spInfo = SPR[p.s] || SPR[0];
+      const spEl = el.querySelector(".sp");
+      spEl.textContent = spInfo[0];
+      spEl.classList.toggle("flip", !!spInfo[2]);
+      const tmEl = el.querySelector(".tm");
+      const pcEl = el.querySelector(".pc");
+      if(p.ft!=null){
+        tmEl.hidden = false;
+        tmEl.textContent = fmtTime(p.ft);
+        pcEl.hidden = true;
+      } else {
+        tmEl.hidden = true;
+        pcEl.hidden = false;
+        pcEl.textContent = Math.round(p.p||0)+"%";
+      }
+    });
+    Object.keys(lastLaneEls).forEach(id=>{
+      if(!alive.has(id)){ lastLaneEls[id].remove(); delete lastLaneEls[id]; }
+    });
+  }
+
+  // 3) ТАБЛИЦА ВСЕХ УЧАСТНИКОВ (20 на страницу, до 10 страниц = 200)
+  if(mode==="board"){
+    const perPage = 20;
+    const pages = Math.max(1, Math.ceil(sorted.length / perPage));
+    if(v.boardPage != null) boardPageLocal = ((v.boardPage % pages) + pages) % pages;
+    else if(v.autoScroll && pages>1 && Date.now()-lastAutoPg > 5000){
+      lastAutoPg = Date.now();
+      boardPageLocal = (boardPageLocal + 1) % pages;
+    }
+    const pg = Math.min(boardPageLocal, pages-1);
+    $("bv-page").textContent = "Стр. " + (pg+1) + " / " + pages + " · Всего: " + sorted.length;
+    const slice = sorted.slice(pg*perPage, (pg+1)*perPage);
+    $("bv-grid").innerHTML = slice.length
+      ? slice.map((p,i)=>{
+          const r = pg*perPage + i + 1;
+          const cls = r<=3 ? " top"+r : "";
+          const tStr = p.ft!=null ? fmtTime(p.ft) : (st==="running" ? fmtSec1(v.elapsedMs||0)+" с" : "—");
+          return '<div class="bv-row'+cls+'">'
+            + '<span class="r">#'+r+'</span>'
+            + '<span>'+(SPR[p.s]||SPR[0])[0]+'</span>'
+            + '<span class="n">'+esc(p.n)+'</span>'
+            + '<span class="p">'+Math.round(p.p||0)+'%</span>'
+            + '<span class="t'+(p.ft!=null?"":" run")+'">'+tStr+'</span>'
+            + '</div>';
+        }).join("")
+      : '<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;font-size:3cqh;opacity:.7">Участников пока нет</div>';
+  }
+
+  // Оверлей: обратный отсчёт 3-2-1 / СТАРТ / Подиум + Топ-10 с временем
+  const ov = $("overlay");
+  let key = "n", html = "", dim = false;
+  if(st==="countdown"){
+    key = "c"+v.count;
+    html = '<div class="count">'+Math.max(1, v.count||1)+'</div>';
+  } else if(st==="running" && (v.elapsedMs||0) < 900){
+    key = "go"+v.raceId;
+    html = '<div class="go-txt">СТАРТ!</div>';
+  } else if(st==="finished" && mode!=="board" && mode!=="lobby"){
+    const top10 = sorted.slice(0, 10);
+    key = "f" + (v.raceId||0) + ":" + top10.map(p=>p.id+(p.ft||0)+Math.round(p.p||0)).join(",");
+    dim = true;
+    const col = (i, c)=>{
+      const p = sorted[i];
+      if(!p) return '<div class="pcol"></div>';
+      const val = p.ft!=null ? fmtTime(p.ft) : Math.round(p.p||0)+"%";
+      return '<div class="pcol '+c+'"><div class="e">'+(SPR[p.s]||SPR[0])[0]+'</div><div class="n">'+esc(p.n)+'</div><div class="v">'+val+'</div><div class="b">'+(i+1)+'</div></div>';
+    };
+    const rest = sorted.slice(3, 12).map((p,i)=>
+      '<div class="fin-row"><b style="color:var(--acc)">#'+(i+4)+'</b><span>'+(SPR[p.s]||SPR[0])[0]+'</span><span class="n">'+esc(p.n)+'</span><span class="t'+(p.ft!=null?"":" pct")+'">'+(p.ft!=null?fmtTime(p.ft):Math.round(p.p||0)+"%")+'</span></div>'
+    ).join("");
+    html = '<div class="podium-wrap">'
+      + '<div class="podium"><h2>🏆 Победители</h2><div class="pcols">'+col(1,"p2")+col(0,"p1")+col(2,"p3")+'</div></div>'
+      + (rest ? '<div class="fin-list"><h3><span>Результаты</span><span>Всего: '+total+'</span></h3>'+rest+'</div>' : "")
+      + '</div>';
+  }
+  if(ov.dataset.k !== key){
+    ov.dataset.k = key;
+    ov.innerHTML = html;
+    ov.classList.toggle("dim", dim);
+  }
+}
+
+function toggleFull(){
+  try{
+    if(document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }catch(e){}
+}
+$("stage").addEventListener("dblclick", toggleFull);
+
+/* =====================================================================
+   РЕЖИМ ВЕДУЩЕГО (HOST)
+   ===================================================================== */
+function initHost(){
+  const S = {
+    status: "idle",
+    duration: 45,
+    left: 45,
+    elapsedMs: 0,
+    count: 0,
+    raceId: 0,
+    clearId: 0,
+    goAt: 0,
+    endAt: 0,
+    lobbyEnd: 0,
+    autoStart: false,
+    stopOnFirst: false,
+    screenMode: "auto",
+    qrPolicy: "always",
+    topN: 10,
+    boardPage: 0,
+    autoScroll: true,
+    guestPick: true,
+    bg: {t:"preset", v:0},
+    rand: true,
+    sprite: 0,
+    thr: 0.22,
+    players: {},
+    order: [],
+    banned: new Set()
+  };
+
+  let botN = 0, lastT = performance.now();
+  let lastMetaPush = 0, lastMetaJs = "", metaInflight = false;
+  let lastBoardPush = 0, lastBoardJs = "", boardInflight = false;
+  let pollTimer = null, pollInflight = false, pollBackoff = 650;
+  let listKey = "", lastSfxHost = "", lastAutoPgHost = 0;
+
+  const log = t => { $("host-log").textContent = t; };
+  function setConnBadge(cls, txt){
+    const b = $("conn-badge");
+    b.className = "badge " + cls;
+    $("conn-badge-txt").textContent = txt;
+  }
+
+  // Предупреждение если открыт локально с диска
+  if(location.protocol==="file:") $("file-warn").hidden = false;
+
+  function pickSprite(){
+    if(!S.rand) return S.sprite;
+    const used = {};
+    S.order.forEach(id=>{ used[S.players[id].s] = (used[S.players[id].s]||0) + 1; });
+    let min = Infinity;
+    SPR.forEach((_,i)=>{ min = Math.min(min, used[i]||0); });
+    const c = SPR.map((_,i)=>i).filter(i=>(used[i]||0)===min);
+    return c[Math.floor(Math.random()*c.length)];
+  }
+  function addPlayer(id, n, extra){
+    if(S.players[id] || S.order.length >= MAX_PLAYERS) return false;
+    const p = Object.assign({ n: String(n||"Гость").slice(0,18), s: pickSprite(), p: 0, ft: null }, extra||{});
+    if(extra && typeof extra.s === "number" && extra.s >= 0 && extra.s < SPR.length && S.guestPick) p.s = extra.s;
+    S.players[id] = p;
+    S.order.push(id);
+    return true;
+  }
+  function delPlayer(id){
+    const p = S.players[id]; if(!p) return;
+    if(p.guest) S.banned.add(id);
+    delete S.players[id];
+    S.order = S.order.filter(x=>x!==id);
+    if(p.guest && DB) fb("DELETE", "/rooms/"+ROOM+"/players/"+id.slice(2)).catch(()=>{});
+  }
+  function reassignSprites(){
+    const ids = S.order.slice();
+    ids.forEach(id=>{ S.players[id].s = -1; });
+    ids.forEach(id=>{ S.players[id].s = S.rand ? pickSprite() : S.sprite; });
+  }
+
+  function startRace(){
+    Sfx.unlock();
+    if(S.status==="countdown" || S.status==="running") return;
+    if(!S.order.length){ log("Сначала добавьте участников (QR с телефонов, ботов или микрофон зала)."); return; }
+    S.lobbyEnd = 0;
+    S.raceId++;
+    S.order.forEach(id=>{ S.players[id].p = 0; S.players[id].ft = null; });
+    S.left = S.duration;
+    S.elapsedMs = 0;
+    S.count = 3;
+    S.goAt = Date.now() + 3000;
+    S.endAt = S.goAt + S.duration * 1000;
+    S.status = "countdown";
+    log("Отсчёт 3-2-1 запущен!");
+    pushMeta(true);
+    pushBoard(true);
+  }
+  function finishRace(){
+    if(S.status==="finished") return;
+    S.status = "finished";
+    if(S.goAt && Date.now()>S.goAt) S.elapsedMs = Math.min(S.duration*1000, Date.now()-S.goAt);
+    S.left = 0;
+    Sfx.finish();
+    log("Финиш! Итоги на 2-м экране.");
+    pushMeta(true);
+    pushBoard(true);
+  }
+  function resetRace(){
+    S.status = "idle";
+    S.left = S.duration;
+    S.elapsedMs = 0;
+    S.count = 0;
+    S.goAt = 0;
+    S.endAt = 0;
+    S.order.forEach(id=>{ S.players[id].p = 0; S.players[id].ft = null; });
+    log("Сброшено. Готовы к следующему заезду.");
+    pushMeta(true);
+    pushBoard(true);
+  }
+
+  function buildView(){
+    const lobbyLeftMs = S.status==="idle" && S.lobbyEnd>0 ? Math.max(0, S.lobbyEnd - Date.now()) : 0;
+    const players = S.order.map((id, i)=>{
+      const p = S.players[id];
+      return { id, n: p.n, s: p.s, p: Math.round(p.p*10)/10, ft: p.ft, o: i };
+    });
+    return {
+      room: ROOM,
+      joinLink: buildJoinLink(),
+      status: S.status,
+      left: S.left,
+      elapsedMs: S.elapsedMs,
+      count: S.count,
+      raceId: S.raceId,
+      lobbyLeftMs,
+      screenMode: S.screenMode,
+      qrPolicy: S.qrPolicy,
+      topN: S.topN,
+      boardPage: S.boardPage,
+      autoScroll: S.autoScroll,
+      bg: S.bg,
+      players
+    };
+  }
+
+  function sendLocal(v){
+    if(!bc) return;
+    try{ bc.postMessage({t:"view", v}); }catch(e){}
+  }
+
+  function pushMeta(force){
+    if(!DB || metaInflight) return;
+    const now = performance.now();
+    if(!force && now - lastMetaPush < 500) return;
+    const ts = Date.now();
+    const lobbyLeftMs = S.status==="idle" && S.lobbyEnd>0 ? Math.max(0, S.lobbyEnd - ts) : 0;
+    const meta = {
+      status: S.status,
+      dur: S.duration,
+      left: Math.round(S.left*10)/10,
+      elapsedMs: Math.round(S.elapsedMs),
+      total: S.order.length,
+      count: S.count,
+      raceId: S.raceId,
+      clearId: S.clearId,
+      goAt: S.goAt,
+      lobbyLeftMs,
+      thr: Math.round(S.thr*100)/100,
+      screenMode: S.screenMode,
+      qrPolicy: S.qrPolicy,
+      topN: S.topN,
+      boardPage: S.boardPage,
+      autoScroll: S.autoScroll,
+      bg: S.bg.t==="file" ? {t:"preset", v:0} : S.bg,
+      ts
+    };
+    const js = JSON.stringify(meta);
+    if(!force && js === lastMetaJs && now - lastMetaPush < 3000) return;
+    metaInflight = true; lastMetaPush = now;
+    fb("PUT", "/rooms/"+ROOM+"/pub/meta", meta)
+      .then(r=>{
+        if(r.ok){ lastMetaJs = js; }
+        else setConnBadge("err", "БД ошибка "+r.status);
+      })
+      .catch(()=>setConnBadge("err", "Нет связи с БД"))
+      .then(()=>{ metaInflight = false; });
+  }
+
+  function pushBoard(force){
+    if(!DB || boardInflight) return;
+    const now = performance.now();
+    if(!force && now - lastBoardPush < 900) return;
+    const sorted = sortPlayers(S.order.map((id,i)=>{
+      const p = S.players[id];
+      return { id, n:p.n, s:p.s, p:Math.round(p.p*10)/10, ft:p.ft, o:i };
+    }));
+    // Компактный массив для экономии трафика на 200 гостях: [id, name, sprite, pct, ft]
+    const all = sorted.map(p=>[p.id, p.n, p.s, p.p, p.ft==null?-1:p.ft]);
+    const ranks = {};
+    sorted.forEach((p,i)=>{ if(p.id.startsWith("g_")) ranks[p.id.slice(2)] = i+1; });
+    const payload = { total: sorted.length, all, ts: Date.now() };
+    const js = JSON.stringify(payload.all);
+    if(!force && js === lastBoardJs) return;
+    boardInflight = true; lastBoardPush = now;
+    Promise.all([
+      fb("PUT", "/rooms/"+ROOM+"/pub/board", payload),
+      fb("PUT", "/rooms/"+ROOM+"/pub/ranks", ranks)
+    ]).then(([r1])=>{
+      if(r1.ok) lastBoardJs = js;
+    }).catch(()=>{}).then(()=>{ boardInflight = false; });
+  }
+
+  // Надёжный REST-опрос всех игроков (0 постоянных SSE-сокетов, сразу видны ошибки 401/404!)
+  function schedulePoll(ms){
+    if(pollTimer) clearTimeout(pollTimer);
+    if(!DB) return;
+    pollTimer = setTimeout(pollGuests, ms);
+  }
+  function pollGuests(){
+    if(!DB || pollInflight) return;
+    pollInflight = true;
+    const t0 = Date.now();
+    fb("GET", "/rooms/"+ROOM+"/players")
+      .then(async r=>{
+        if(!r.ok){
+          const msg = fbErrorText(r.status);
+          setConnBadge("err", "Ошибка "+r.status);
+          $("conn-log").textContent = msg;
+          pollBackoff = Math.min(4000, pollBackoff * 1.5);
+          return;
+        }
+        const cache = await r.json() || {};
+        const rtt = Date.now() - t0;
+        pollBackoff = 650;
+        setConnBadge("ok", "Облако OK · "+rtt+" мс");
+        applyGuestSnapshot(cache);
+      })
+      .catch(()=>{
+        setConnBadge("err", "Нет связи");
+        pollBackoff = Math.min(4000, pollBackoff * 1.5);
+      })
+      .then(()=>{
+        pollInflight = false;
+        schedulePoll(pollBackoff);
+      });
+  }
+  function applyGuestSnapshot(cache){
+    if(!cache || typeof cache!=="object") cache = {};
+    const keys = Object.keys(cache);
+    keys.forEach(k=>{
+      const c = cache[k];
+      if(!c || typeof c!=="object") return;
+      if(typeof c.c === "number" && c.c < S.clearId) return;
+      const id = "g_" + k;
+      if(S.banned.has(id)) return;
+      if(!S.players[id]){
+        if(S.order.length >= MAX_PLAYERS) return;
+        addPlayer(id, c.n || "Гость", { guest:true, s: typeof c.s==="number" ? c.s : undefined });
+      }
+      const p = S.players[id];
+      p.n = String(c.n || "Гость").slice(0,18);
+      if(S.guestPick && typeof c.s==="number" && c.s>=0 && c.s<SPR.length && S.status==="idle") p.s = c.s;
+      if((S.status==="running" || S.status==="finished") && c.r === S.raceId){
+        const np = Math.max(0, Math.min(100, +c.p || 0));
+        if(np > p.p) p.p = np;
+        if(p.p >= 100 && p.ft == null){
+          const validFt = (typeof c.ft==="number" && c.ft>=400 && c.ft<=S.duration*1000+3000)
+            ? Math.round(c.ft)
+            : Math.round(Math.max(400, Date.now() - S.goAt));
+          p.ft = validFt;
+        }
+      }
+    });
+  }
+
+  function tick(){
+    const nowPerf = performance.now();
+    const dt = Math.min(0.4, (nowPerf - lastT)/1000);
+    lastT = nowPerf;
+    const now = Date.now();
+
+    // Таймер лобби до старта
+    if(S.status==="idle" && S.lobbyEnd>0){
+      const leftMs = S.lobbyEnd - now;
+      if(leftMs <= 0){
+        S.lobbyEnd = 0;
+        if(S.autoStart && S.order.length>0) startRace();
+        else { Sfx.beep(); pushMeta(true); }
+      }
+    }
+
+    // Обратный отсчёт 3-2-1
+    if(S.status==="countdown"){
+      const rem = S.goAt - now;
+      S.count = Math.max(1, Math.ceil(rem/1000));
+      const sk = "c"+S.count;
+      if(sk !== lastSfxHost){ lastSfxHost = sk; Sfx.beep(); }
+      if(rem <= 0){
+        S.status = "running";
+        S.count = 0;
+        S.elapsedMs = 0;
+        lastSfxHost = "go"+S.raceId;
+        Sfx.go();
+        pushMeta(true);
+      }
+    }
+
+    // Идёт гонка
+    if(S.status==="running"){
+      S.elapsedMs = Math.max(0, now - S.goAt);
+      S.left = Math.max(0, (S.endAt - now)/1000);
+      const pace = 30 / S.duration;
+      let anyFin = false, allFin = S.order.length > 0;
+      S.order.forEach(id=>{
+        const p = S.players[id];
+        if(p.ft == null){
+          if(p.bot) p.p += (p.speed + (Math.random()-0.5)*3.4) * pace * dt;
+          else if(p.local) p.p += voiceSpeed(Mic.level, S.thr) * pace * dt;
+          p.p = Math.max(0, Math.min(100, p.p));
+          if(p.p >= 100){
+            p.p = 100;
+            p.ft = Math.max(400, Math.round(now - S.goAt));
+          }
+        }
+        if(p.ft != null) anyFin = true;
+        else allFin = false;
+      });
+      if((S.stopOnFirst && anyFin) || allFin || S.left <= 0) finishRace();
+    }
+
+    // Автолистание таблицы всех участников (200 человек)
+    if(S.screenMode==="board" && S.autoScroll){
+      const pages = Math.max(1, Math.ceil(S.order.length / 20));
+      if(pages>1 && now - lastAutoPgHost > 5000){
+        lastAutoPgHost = now;
+        S.boardPage = (S.boardPage + 1) % pages;
+      }
+    }
+
+    const v = buildView();
+    setBg(S.bg);
+    renderStage(v, false);
+    sendLocal(v);
+
+    // Индикатор микрофона ведущего
+    $("mic-bar").style.width = Math.round(Mic.level*100)+"%";
+    $("mic-pct").textContent = Math.round(Mic.level*100)+"%";
+
+    // Список участников в пульте (обновляется только при изменении)
+    $("p-counter").textContent = S.order.length + " / " + MAX_PLAYERS;
+    const flt = ($("p-filter").value||"").trim().toLowerCase();
+    const lk = flt + "::" + S.order.map(id=>{
+      const p=S.players[id];
+      return id+":"+p.s+":"+p.n+":"+(p.ft!=null?p.ft:"");
+    }).join("|");
+    if(lk !== listKey){
+      listKey = lk;
+      const shown = S.order.filter(id=>!flt || S.players[id].n.toLowerCase().includes(flt));
+      $("players").innerHTML = shown.length
+        ? shown.slice(0, 200).map(id=>{
+            const p = S.players[id];
+            return '<span class="chip">'+SPR[p.s][0]+' <span class="cn">'+esc(p.n)+'</span>'
+              + (p.ft!=null ? ' <span class="ct">'+fmtTime(p.ft)+'</span>' : '')
+              + ' <b title="Удалить" data-id="'+id+'">×</b></span>';
+          }).join("")
+        : '<span class="muted">Пока никого нет. Сканируйте QR-код с телефонов или добавьте ботов для теста.</span>';
+    }
+
+    pushMeta(false);
+    pushBoard(false);
+  }
+
+  function refreshLinks(){
+    const jl = buildJoinLink();
+    $("join-link").value = jl;
+    $("room-code").textContent = ROOM;
+    const svg = qrSvg(jl);
+    $("qr-target").innerHTML = svg || '<div class="warnbox">Ссылка слишком длинная для QR. Сократите URL или имя репозитория.</div>';
+    stageQrKey = ""; // перерисовать на сцене
+    if(!DB){
+      setConnBadge("warn", "Локальный режим");
+      $("conn-log").textContent = "Укажите адрес Firebase Realtime Database, чтобы гости подключались с телефонов.";
+    } else if(location.protocol==="file:"){
+      setConnBadge("warn", "Локальный HTML");
+      $("conn-log").textContent = "БД задана, но файл открыт с диска (file://). Загрузите на GitHub Pages для работы микрофона на телефонах.";
+    } else {
+      $("conn-log").textContent = "Длина QR-ссылки: "+jl.length+" симв. (отлично сканируется даже с проектора).\nЧтобы проверить подключение, нажмите «Диагностика связи».";
+    }
+  }
+
+  function runDiag(){
+    const out = $("conn-log");
+    if(!DB){ out.textContent = "❌ Адрес базы Firebase не указан."; return; }
+    out.textContent = "⏳ Выполняю диагностику (запись → чтение → удаление)…";
+    const t0 = Date.now();
+    const probe = { t: t0, ok: true };
+    fb("PUT", "/rooms/"+ROOM+"/ping", probe)
+      .then(r=>{
+        if(!r.ok) throw new Error(fbErrorText(r.status));
+        return fb("GET", "/rooms/"+ROOM+"/ping");
+      })
+      .then(r=>{
+        if(!r.ok) throw new Error(fbErrorText(r.status));
+        return fb("DELETE", "/rooms/"+ROOM+"/ping");
+      })
+      .then(()=>{
+        const rtt = Date.now() - t0;
+        setConnBadge("ok", "Диагностика OK · "+rtt+" мс");
+        out.textContent = "✅ Всё работает идеально! Запись, чтение и удаление прошли за "+rtt+" мс.\n"
+          + (location.protocol==="file:"
+            ? "⚠ Но сам файл открыт с диска (file://): залейте его как index.html на GitHub Pages!"
+            : "✓ HTTPS активен — гости могут сканировать QR и запускать микрофон.");
+        pollGuests();
+      })
+      .catch(err=>{
+        setConnBadge("err", "Ошибка связи");
+        out.textContent = "❌ " + (err.message || "Нет интернета или Firebase заблокирован сетью/провайдером.");
+      });
+  }
+
+  // Экспорт результатов в CSV
+  function exportCsv(){
+    const sorted = sortPlayers(S.order.map((id,i)=>{
+      const p=S.players[id]; return {id, n:p.n, p:p.p, ft:p.ft, o:i};
+    }));
+    const rows = [["Место","Имя","Прогресс %","Время (сек)","Статус"]];
+    sorted.forEach((p,i)=>{
+      rows.push([
+        i+1,
+        '"'+String(p.n).replace(/"/g,'""')+'"',
+        Math.round(p.p*10)/10,
+        p.ft!=null ? (p.ft/1000).toFixed(2) : "",
+        p.ft!=null ? "Финиш" : "Не финишировал"
+      ]);
+    });
+    const csv = "\uFEFF" + rows.map(r=>r.join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+    a.download = "elki-gonki-"+ROOM+"-r"+S.raceId+".csv";
+    a.click();
+  }
+
+  /* ---- Привязка элементов интерфейса ---- */
+  BGS.forEach((b,i)=>{
+    const el = document.createElement("button");
+    el.className = "bgbtn" + (i===0?" on":"");
+    el.textContent = b[0]; el.style.background = b[1];
+    el.onclick = ()=>{
+      S.bg = {t:"preset", v:i};
+      document.querySelectorAll(".bgbtn").forEach((x,j)=>x.classList.toggle("on", j===i));
+      pushMeta(true);
+    };
+    $("bg-presets").appendChild(el);
+  });
+  $("btn-bg-url").onclick = ()=>{
+    const u = $("bg-url").value.trim();
+    if(/^https?:\/\//i.test(u)){ S.bg = {t:"url", v:u}; pushMeta(true); log("Фон по ссылке применён."); }
+    else log("Ссылка должна начинаться с https://");
+  };
+  $("btn-bg-file").onclick = ()=>$("bg-file").click();
+  $("bg-file").onchange = e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ()=>{ S.bg = {t:"file", v:r.result}; log("Локальный фон применён (для экранов этого ПК)."); };
+    r.readAsDataURL(f); e.target.value = "";
+  };
+
+  SPR.forEach((s,i)=>{
+    const o = document.createElement("option");
+    o.value = i; o.textContent = s[0]+" "+s[1];
+    $("sprite-select").appendChild(o);
+  });
+  $("sprite-select").onchange = e=>{ S.sprite = +e.target.value; $("sprite-random").checked = false; S.rand = false; reassignSprites(); listKey = ""; pushBoard(true); };
+  $("sprite-random").onchange = e=>{ S.rand = e.target.checked; reassignSprites(); listKey = ""; pushBoard(true); };
+  $("chk-guest-pick").onchange = e=>{ S.guestPick = e.target.checked; };
+  $("chk-stop-first").onchange = e=>{ S.stopOnFirst = e.target.checked; };
+  $("chk-autostart").onchange = e=>{ S.autoStart = e.target.checked; };
+  $("chk-autoscroll").onchange = e=>{ S.autoScroll = e.target.checked; pushMeta(true); };
+
+  function setDur(d){
+    if(S.status==="running" || S.status==="countdown"){ $("dur").value = S.duration; return; }
+    S.duration = d; $("dur").value = d; $("dur-val").textContent = d;
+    if(S.status==="idle") S.left = d;
+    pushMeta(true);
+  }
+  $("dur").oninput = e=>setDur(+e.target.value);
+  document.querySelectorAll(".durq").forEach(b=>b.onclick=()=>setDur(+b.dataset.d));
+
+  document.querySelectorAll(".cdq").forEach(b=>b.onclick=()=>{
+    const s = +b.dataset.s;
+    S.lobbyEnd = s>0 ? Date.now()+s*1000 : 0;
+    if(s>0 && S.status!=="idle") resetRace();
+    pushMeta(true);
+  });
+
+  document.querySelectorAll("#smode-btns button").forEach(b=>b.onclick=()=>{
+    S.screenMode = b.dataset.m;
+    document.querySelectorAll("#smode-btns button").forEach(x=>x.classList.toggle("active", x===b));
+    pushMeta(true);
+  });
+  $("qr-policy").onchange = e=>{ S.qrPolicy = e.target.value; pushMeta(true); };
+  $("top-n").onchange = e=>{ S.topN = +e.target.value; pushMeta(true); };
+  $("btn-prev-pg").onclick = ()=>{
+    const pages = Math.max(1, Math.ceil(S.order.length/20));
+    S.boardPage = (S.boardPage - 1 + pages) % pages;
+    lastAutoPgHost = Date.now();
+    pushMeta(true);
+  };
+  $("btn-next-pg").onclick = ()=>{
+    const pages = Math.max(1, Math.ceil(S.order.length/20));
+    S.boardPage = (S.boardPage + 1) % pages;
+    lastAutoPgHost = Date.now();
+    pushMeta(true);
+  };
+
+  function setSens(v){
+    S.thr = Math.max(0.05, 0.58 - v*0.0053);
+    $("thr-val").textContent = S.thr.toFixed(2);
+    $("mic-thr").style.left = Math.round(S.thr*100)+"%";
+    pushMeta(false);
+  }
+  $("sens").oninput = e=>setSens(+e.target.value);
+  setSens(65);
+
+  $("btn-start").onclick = startRace;
+  $("btn-stop").onclick = ()=>{ if(S.status==="running"||S.status==="countdown") finishRace(); };
+  $("btn-reset").onclick = resetRace;
+  $("btn-csv").onclick = exportCsv;
+
+  function addBots(cnt){
+    let added = 0;
+    for(let i=0;i<cnt;i++){
+      if(S.order.length >= MAX_PLAYERS) break;
+      botN++;
+      if(addPlayer("b"+botN, "Бот "+botN, { bot:true, speed: 2.2 + Math.random()*2.3 })) added++;
+    }
+    log("Добавлено ботов: "+added+" (всего "+S.order.length+" / "+MAX_PLAYERS+").");
+    pushBoard(true);
+  }
+  $("btn-bots4").onclick = ()=>addBots(4);
+  $("btn-bots20").onclick = ()=>addBots(20);
+  $("btn-bots50").onclick = ()=>addBots(50);
+
+  $("btn-clear").onclick = ()=>{
+    S.order = []; S.players = {}; S.banned.clear(); S.clearId++;
+    botN = 0; listKey = "";
+    resetRace();
+    if(DB) fb("DELETE", "/rooms/"+ROOM+"/players").catch(()=>{});
+    pushMeta(true);
+    pushBoard(true);
+    log("Список очищен. Старые гости получат предложение войти заново.");
+  };
+  $("players").onclick = e=>{
+    const id = e.target.dataset && e.target.dataset.id;
+    if(id){ delPlayer(id); listKey = ""; pushBoard(true); }
+  };
+
+  $("btn-local").onclick = async()=>{
+    Sfx.unlock();
+    try{ await Mic.start(); }
+    catch(err){ log("Микрофон не включился: "+(err.message||err.name)); return; }
+    const n = ($("local-name").value.trim() || "Зал").slice(0,18);
+    if(S.players.local) S.players.local.n = n;
+    else addPlayer("local", n, { local:true });
+    listKey = "";
+    log("Локальный микрофон включён! Кричите после старта.");
+  };
+
+  $("btn-sound").onclick = ()=>{
+    Sfx.enabled = !Sfx.enabled;
+    if(Sfx.enabled) Sfx.unlock();
+    $("btn-sound").textContent = Sfx.enabled ? "🔊 Звук: Вкл" : "🔇 Звук: Выкл";
+  };
+
+  const setSolo = on=>{
+    document.body.classList.toggle("solo", on);
+    $("solo-ctrl").hidden = !on;
+  };
+  $("btn-solo").onclick = ()=>{ Sfx.unlock(); setSolo(true); };
+  $("solo-x").onclick = ()=>setSolo(false);
+  $("solo-full").onclick = toggleFull;
+  $("btn-screen").onclick = ()=>{
+    Sfx.unlock();
+    let w = null;
+    try{ w = window.open(buildScreenLink(), "elki-screen-"+ROOM, "width=1280,height=720"); }catch(e){}
+    if(!w){
+      log("Всплывающее окно заблокировано браузером — разворачиваю экран здесь.");
+      setSolo(true);
+    } else {
+      log("Второй экран для зрителей открыт! Перетащите окно на проектор и нажмите F для полного экрана.");
+    }
+  };
+  document.addEventListener("keydown", e=>{
+    if(/input|select|textarea/i.test(e.target.tagName)) return;
+    if(e.key==="Escape") setSolo(false);
+    if((e.key==="f"||e.key==="F"||e.key==="а"||e.key==="А") && document.body.classList.contains("solo")) toggleFull();
+  });
+
+  $("db-url").value = DB;
+  $("base-override").value = ls("eg_base") || "";
+  $("btn-db").onclick = ()=>{
+    DB = cleanDb($("db-url").value);
+    ls("eg_db", DB);
+    lastMetaJs = ""; lastBoardJs = "";
+    refreshLinks();
+    if(DB){ schedulePoll(100); runDiag(); }
+  };
+  $("btn-base").onclick = ()=>{
+    const v = cleanBase($("base-override").value);
+    ls("eg_base", v);
+    BASE = v || cleanBase(location.href);
+    refreshLinks();
+    log("Базовый адрес для QR-кода обновлён.");
+  };
+  $("btn-new-room").onclick = ()=>{
+    ROOM = code(4);
+    ls("eg_room", ROOM);
+    S.order = []; S.players = {}; S.banned.clear(); S.clearId++;
+    lastMetaJs = ""; lastBoardJs = "";
+    try{ if(bc) bc.close(); bc = new BroadcastChannel("elki-gonki-v2-"+ROOM); }catch(e){}
+    refreshLinks();
+    if(DB){ schedulePoll(150); pushMeta(true); pushBoard(true); }
+    log("Создана новая комната "+ROOM+". Отправьте гостям новый QR!");
+  };
+  $("btn-test-conn").onclick = runDiag;
+  $("btn-test-guest").onclick = ()=>window.open(buildJoinLink(), "_blank");
+
+  const copyTxt = (txt, msg)=>{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(()=>log(msg)).catch(()=>fallbackCopy(txt,msg));
+    } else fallbackCopy(txt,msg);
+  };
+  const fallbackCopy = (txt, msg)=>{
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); log(msg); }catch(e){} ta.remove();
+  };
+  $("btn-copy-link").onclick = ()=>copyTxt(buildJoinLink(), "Ссылка гостя скопирована!");
+  $("btn-copy-screen").onclick = ()=>copyTxt(buildScreenLink(), "Ссылка 2-го экрана скопирована!");
+
+  if(bc) bc.onmessage = e=>{ if(e.data && e.data.t==="hello") sendLocal(buildView()); };
+
+  refreshLinks();
+  if(DB){ schedulePoll(200); }
+  setInterval(tick, 100);
+}
+
+/* =====================================================================
+   ВТОРОЙ ЭКРАН ДЛЯ ЗРИТЕЛЕЙ (?screen=ROOM)
+   ===================================================================== */
+function initScreen(){
+  document.body.classList.add("solo");
+  $("solo-ctrl").hidden = false;
+  $("solo-x").hidden = true;
+  $("solo-full").onclick = toggleFull;
+  document.title = "Ёлки-Гонки — Экран для зрителей ("+ROOM+")";
+
+  let lastBc = 0, meta = {}, board = [], recvAt = Date.now(), pollTimer = null, inflight = false;
+  setBg(null);
+  renderStage({ room:ROOM, joinLink:buildJoinLink(), status:"idle", left:0, elapsedMs:0, players:[] }, true);
+
+  if(bc){
+    bc.onmessage = e=>{
+      const m = e.data;
+      if(!m || m.t!=="view") return;
+      lastBc = Date.now();
+      setBg(m.v.bg);
+      renderStage(m.v, true);
+    };
+    bc.postMessage({t:"hello"});
+  }
+
+  function pollRemote(){
+    if(!DB || inflight) return;
+    if(Date.now() - lastBc < 2000){ pollTimer = setTimeout(pollRemote, 1200); return; }
+    inflight = true;
+    fb("GET", "/rooms/"+ROOM+"/pub")
+      .then(async r=>{
+        if(!r.ok) return;
+        const pub = await r.json();
+        if(!pub || Date.now()-lastBc < 2000) return;
+        meta = pub.meta || {};
+        recvAt = Date.now();
+        const b = pub.board || {};
+        board = Array.isArray(b.all) ? b.all.map((a,i)=>({
+          id:a[0], n:a[1], s:a[2], p:a[3], ft:(a[4]>=0?a[4]:null), o:i
+        })) : [];
+        drawRemote();
+      })
+      .catch(()=>{})
+      .then(()=>{ inflight = false; pollTimer = setTimeout(pollRemote, 700); });
+  }
+  function drawRemote(){
+    if(Date.now() - lastBc < 2000) return;
+    const dt = Date.now() - recvAt;
+    const st = meta.status || "idle";
+    const lobbyLeftMs = st==="idle" && meta.lobbyLeftMs>0 ? Math.max(0, meta.lobbyLeftMs - dt) : 0;
+    const elapsedMs = st==="running" ? (meta.elapsedMs||0)+dt : (meta.elapsedMs||0);
+    const left = st==="running" ? Math.max(0, (meta.left||0) - dt/1000) : (meta.left||0);
+    setBg(meta.bg);
+    renderStage({
+      room: ROOM,
+      joinLink: buildJoinLink(),
+      status: st,
+      left,
+      elapsedMs,
+      count: meta.count||0,
+      raceId: meta.raceId||0,
+      lobbyLeftMs,
+      screenMode: meta.screenMode||"auto",
+      qrPolicy: meta.qrPolicy||"always",
+      topN: meta.topN||10,
+      boardPage: meta.boardPage,
+      autoScroll: meta.autoScroll!==false,
+      players: board
+    }, true);
+  }
+  if(DB){
+    pollRemote();
+    setInterval(drawRemote, 120);
+  }
+  document.addEventListener("keydown", e=>{ if(e.key==="f"||e.key==="F"||e.key==="а"||e.key==="А") toggleFull(); });
+}
+
+/* =====================================================================
+   ГОСТЬ — МОБИЛЬНОЕ УСТРОЙСТВО (?join=ROOM)
+   ===================================================================== */
+function initGuest(){
+  $("wrap").hidden = true;
+  $("guest").hidden = false;
+  $("g-room").textContent = ROOM;
+  document.title = "Ёлки-Гонки — Участник ("+ROOM+")";
+
+  if(!DB){
+    $("g-err").textContent = "В ссылке нет адреса базы. Попросите у ведущего новый QR-код.";
+    $("g-enter").disabled = true;
+    return;
+  }
+
+  // Предупреждение про встроенные браузеры (Telegram/VK/WhatsApp/Instagram)
+  if(/Telegram|VKAndroid|FBAN|FBAV|Instagram|WhatsApp|Line|MicroMessenger/i.test(navigator.userAgent)){
+    $("g-inapp-warn").hidden = false;
+  }
+  $("g-copy-self").onclick = ()=>{
+    if(navigator.clipboard) navigator.clipboard.writeText(location.href).catch(()=>{});
+    $("g-copy-self").textContent = "Скопировано! Вставьте в Safari/Chrome";
+  };
+
+  let id = ss("eg_id");
+  if(!id){ id = code(8); ss("eg_id", id); }
+
+  let mySprite = parseInt(ls("eg_spr"), 10);
+  if(isNaN(mySprite) || mySprite<0 || mySprite>=SPR.length) mySprite = Math.floor(Math.random()*SPR.length);
+
+  SPR.forEach((s,i)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "gs-btn" + (i===mySprite ? " on" : "");
+    b.textContent = s[0];
+    b.onclick = ()=>{
+      mySprite = i; ls("eg_spr", String(i));
+      document.querySelectorAll(".gs-btn").forEach((x,j)=>x.classList.toggle("on", j===i));
+      $("g-ring-em").textContent = s[0];
+    };
+    $("g-sprites").appendChild(b);
+  });
+  $("g-name").value = ls("eg_name") || "";
+
+  let meta = null, metaRecvAt = 0, myRank = null, totalPlayers = 0;
+  let name = "", prog = 0, ft = null, race = -1, clearId = 0, kicked = false;
+  let localGoPerf = 0, lastTick = performance.now(), lastSentJs = "", lastPush = 0, pushInflight = false, finSent = false;
+  let pollTimer = null, rankTimer = null, wakeLock = null, lastSt = "idle", hbAt = 0;
+
+  async function reqWakeLock(){
+    try{
+      if("wakeLock" in navigator && !wakeLock){
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", ()=>{ wakeLock = null; });
+      }
+    }catch(e){}
+  }
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !$("g-play").hidden) reqWakeLock(); });
+
+  function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+
+  function sendState(force){
+    if(kicked || pushInflight) return;
+    const now = performance.now();
+    if(!force && now - lastPush < 680 + Math.random()*180) return;
+    const payload = {
+      n: name,
+      s: mySprite,
+      p: Math.round(prog*10)/10,
+      r: race,
+      c: clearId,
+      ft: ft==null ? -1 : Math.round(ft)
+    };
+    const isFinPayload = payload.ft >= 400;
+    const js = JSON.stringify(payload);
+    if(!force && js===lastSentJs && now - hbAt < 10000) return;
+    pushInflight = true; lastPush = now;
+    fb("PUT", "/rooms/"+ROOM+"/players/"+id, payload)
+      .then(r=>{
+        if(r.ok){
+          lastSentJs = js; hbAt = now;
+          if(isFinPayload) finSent = true;
+          $("g-err").textContent = ""; $("g-conn").textContent = "Связь с игрой: OK";
+        }
+        else { $("g-err").textContent = "Нет доступа к комнате ("+r.status+"). Скажите ведущему."; $("g-conn").textContent = "Ошибка "+r.status; }
+      })
+      .catch(()=>{ $("g-conn").textContent = "Переподключение…"; })
+      .then(()=>{ pushInflight = false; });
+  }
+
+  function pollMeta(){
+    const reqAt = Date.now();
+    fb("GET", "/rooms/"+ROOM+"/pub/meta")
+      .then(async r=>{
+        if(!r.ok) return;
+        const m = await r.json();
+        if(!m) return;
+        const rttHalf = Math.min(800, Math.max(0, (Date.now()-reqAt)/2));
+        const wasRunning = lastSt==="running";
+        meta = m; metaRecvAt = Date.now();
+        if(typeof m.total==="number") totalPlayers = m.total;
+        // Ведущий очистил список
+        if(typeof m.clearId==="number" && m.clearId > clearId){
+          if(lastSentJs){ kicked = true; $("g-rejoin").hidden = false; $("g-status").textContent = "Ведущий обновил комнату"; }
+          else clearId = m.clearId;
+        }
+        // Новый заезд
+        if(typeof m.raceId==="number" && m.raceId !== race){
+          race = m.raceId; prog = 0; ft = null; finSent = false; localGoPerf = 0;
+          lastSentJs = "";
+        }
+        // Синхронизация точного старта без зависимости от часов телефона
+        if(m.status==="running" && (!wasRunning || !localGoPerf)){
+          localGoPerf = performance.now() - Math.max(0, (m.elapsedMs||0) + rttHalf);
+          if(!wasRunning) vibrate([80,40,80]);
+        }
+        lastSt = m.status || "idle";
+      })
+      .catch(()=>{})
+      .then(()=>{
+        const delay = (meta && (meta.status==="countdown" || meta.status==="running")) ? 750 : 1150;
+        pollTimer = setTimeout(pollMeta, delay + Math.random()*220);
+      });
+  }
+
+  function pollRank(){
+    fb("GET", "/rooms/"+ROOM+"/pub/ranks/"+id)
+      .then(async r=>{
+        if(!r.ok) return;
+        const rk = await r.json();
+        if(typeof rk==="number") myRank = rk;
+      })
+      .catch(()=>{})
+      .then(()=>{
+        rankTimer = setTimeout(pollRank, (meta && meta.status==="running") ? 2600 : 5000);
+      });
+  }
+
+  $("btn-rejoin").onclick = ()=>{
+    kicked = false;
+    clearId = meta && typeof meta.clearId==="number" ? meta.clearId : clearId;
+    prog = 0; ft = null; finSent = false; lastSentJs = "";
+    $("g-rejoin").hidden = true;
+    sendState(true);
+  };
+
+  $("g-enter").onclick = async()=>{
+    name = ($("g-name").value.trim() || "Гость").slice(0,18);
+    ls("eg_name", name);
+    $("g-err").textContent = "";
+    try{
+      await Mic.start();
+    }catch(err){
+      $("g-err").textContent = "Микрофон не включился: "+(err.message||err.name)+". Разрешите доступ к микрофону и попробуйте ещё раз.";
+      return;
+    }
+    $("g-ring-em").textContent = SPR[mySprite][0];
+    $("g-join").hidden = true;
+    $("g-play").hidden = false;
+    reqWakeLock();
+    // Подхватываем текущий clearId перед первым входом
+    try{
+      const r = await fb("GET", "/rooms/"+ROOM+"/pub/meta");
+      if(r.ok){
+        const m = await r.json();
+        if(m){ meta = m; metaRecvAt = Date.now(); clearId = m.clearId||0; race = m.raceId||0; }
+      }
+    }catch(e){}
+    sendState(true);
+    pollMeta();
+    pollRank();
+    setInterval(tick, 100);
+  };
+
+  function tick(){
+    const nowPerf = performance.now();
+    const dt = Math.min(0.4, (nowPerf - lastTick)/1000);
+    lastTick = nowPerf;
+    const m = meta || {};
+    const st = m.status || "idle";
+    const thr = typeof m.thr==="number" ? m.thr : 0.22;
+    const dur = m.dur || 45;
+    const dtNet = Date.now() - metaRecvAt;
+
+    $("g-mic-bar").style.width = Math.round(Mic.level*100)+"%";
+    $("g-thr").style.left = Math.round(thr*100)+"%";
+
+    const live = st==="running" && !kicked && ft==null;
+    const loud = Mic.level >= thr;
+    if(live){
+      const sp = voiceSpeed(Mic.level, thr) * (30/dur);
+      prog = Math.min(100, prog + sp*dt);
+      if(prog >= 100){
+        prog = 100;
+        ft = localGoPerf ? Math.max(400, nowPerf - localGoPerf) : Math.max(400, (m.elapsedMs||0)+dtNet);
+        vibrate(180);
+        sendState(true);
+      } else {
+        sendState(false);
+      }
+    } else if(ft!=null && !finSent && !kicked && (st==="running" || st==="finished")){
+      sendState(true);
+    } else if(st==="idle" && !kicked){
+      sendState(false);
+    }
+
+    // Статусы и таймеры на телефоне
+    const elapsedSec = live && localGoPerf
+      ? (nowPerf - localGoPerf)/1000
+      : ft!=null ? ft/1000 : (m.elapsedMs||0)/1000;
+
+    if(kicked){
+      $("g-status").textContent = "Ведущий обновил список участников";
+    } else if(ft!=null){
+      $("g-status").textContent = "🏁 ФИНИШ! Ваше время: "+fmtTime(ft);
+    } else if(st==="running"){
+      $("g-status").textContent = loud ? "ГАЗ! РАЗГОН! 🔥" : "КРИЧИТЕ ГРОМЧЕ! 📣";
+    } else if(st==="countdown"){
+      const c = Math.max(1, (m.count||1) - Math.floor(dtNet/1000));
+      $("g-status").textContent = "ПРИГОТОВИЛИСЬ… " + c;
+    } else if(st==="finished"){
+      $("g-status").textContent = "Финиш! Смотрите итоги на экране 🏆";
+    } else if((m.lobbyLeftMs||0) > 0){
+      const l = Math.max(0, (m.lobbyLeftMs - dtNet)/1000);
+      $("g-status").textContent = "Старт через " + fmtClock(l);
+    } else {
+      $("g-status").textContent = "Вы в игре, "+name+"! Ждём старта…";
+    }
+
+    $("g-mic-hint").textContent = live
+      ? (loud ? "Отлично! Болид летит вперёд!" : "Голос ниже белой черты — кричите громче!")
+      : (Mic.level>=thr ? "Микрофон слышит вас отлично ✓" : "Скажите что-нибудь, чтобы проверить микрофон");
+
+    const ring = $("g-ring");
+    ring.classList.toggle("live", live);
+    ring.classList.toggle("boost", live && loud);
+    ring.style.transform = "scale("+(1 + Mic.level*0.22).toFixed(3)+")";
+    ring.style.boxShadow = live && loud
+      ? "0 0 "+Math.round(Mic.level*65)+"px rgba(61,220,151,.85)"
+      : "0 0 "+Math.round(Mic.level*35)+"px rgba(255,204,51,.55)";
+    $("g-ring-lbl").textContent = ft!=null ? "ФИНИШ!" : (live ? (loud ? "ГАЗ!" : "КРИЧИ!") : "МИКРОФОН");
+
+    $("g-pc").textContent = Math.round(prog)+"%";
+    $("g-bar").style.width = prog.toFixed(1)+"%";
+    $("g-time").textContent = (ft!=null ? (ft/1000).toFixed(2) : Math.max(0, elapsedSec).toFixed(1))+" с";
+    $("g-rank").textContent = myRank!=null ? ("#"+myRank+(totalPlayers?"/"+totalPlayers:"")) : "—";
+  }
+}
+
+if(MODE==="guest") initGuest();
+else if(MODE==="screen") initScreen();
+else initHost();
+</script>
+</body>
+</html>
